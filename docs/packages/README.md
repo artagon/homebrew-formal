@@ -12,6 +12,7 @@ Verify bottles with `HOMEBREW_VERIFY_ATTESTATIONS=1` or
 | :--- | :--- | :--- | :--- |
 | `manyan` | Formula | 1 (Native Non-JVM TLA+) | [`docs/packages/manyan/AGENTS.md`](manyan/AGENTS.md) |
 | `tla-rs` | Formula | 1 (Native Non-JVM TLA+) | [`docs/packages/tla-rs/AGENTS.md`](tla-rs/AGENTS.md) |
+| `tlaplus-tlx` | Formula | 1 (Native Non-JVM TLA+) | [`docs/packages/tlaplus-tlx/AGENTS.md`](tlaplus-tlx/AGENTS.md) |
 | `tlauc` | Formula | 1 (Native Non-JVM TLA+) | [`docs/packages/tlauc/AGENTS.md`](tlauc/AGENTS.md) |
 | `z3@4.16` | Formula | 3 (Dafny & Pinned SMT Solvers) | [`docs/packages/z3@4.16/AGENTS.md`](z3@4.16/AGENTS.md) |
 

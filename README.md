@@ -50,11 +50,11 @@ current and future formulae in this tap.
 
 ## Domain Taxonomy
 
-The tap organizes all **4** tools (**4** formulae + **0** macOS casks) into three capability layers:
+The tap organizes all **5** tools (**5** formulae + **0** macOS casks) into three capability layers:
 
 | Layer | Domain | Kind & Count | Primary Role |
 | :--- | :--- | :--- | :--- |
-| **1** | Native Non-JVM TLA+ Tooling | 3 formulae | Fast C11/Rust TLA+ parsers, checkers, linters, ASCII/Unicode converters, and stdio MCP servers |
+| **1** | Native Non-JVM TLA+ Tooling | 4 formulae | Fast C11/Rust TLA+ parsers, checkers, linters, ASCII/Unicode converters, and stdio MCP servers |
 | **2** | JVM & Proof TLA+ Tooling | 0 formulae | Telemetry-hardened CalVer TLA+ tools (TLC/SANY/PlusCal), Apalache symbolic checker, and TLAPS proof tooling |
 | **3** | Dafny & Pinned SMT Solvers | 1 formula | Keg-only frozen Z3 solver pins and `.NET 10` Dafny verification toolchains |
 
@@ -70,6 +70,7 @@ Formulae are published one-by-one through `.github/workflows/publish.yml` starti
 | :--- | :--- | :--- | :--- |
 | [`manyan`](Formula/manyan.rb) | [soasme/manyan](https://github.com/soasme/manyan) (`MIT`) | `manyan`, `include/manyan*.h`, `pkgshare/examples` | Deterministic C11 build (`PYTHON=` disables nondeterministic PGO); offline TLC-compatible explicit checking, `-symbolic` BMC, `-lint`, `-fmt`; zero network, zero JVM, zero dotfile writes; see [agent guide](docs/packages/manyan/AGENTS.md) |
 | [`tla-rs`](Formula/tla-rs.rb) | [fabracht/tla-rs](https://github.com/fabracht/tla-rs) (`MIT OR Apache-2.0`) | `tla`, `tla-mcp` | Locked crates.io Rust build (`--locked`); offline TLA+ checker, interactive TUI (`-i`), and zero-network stdio MCP server (`tla-mcp` with explicit `max_states`/`max_depth`/`max_seconds` bounds); zero dotfile writes; see [agent guide](docs/packages/tla-rs/AGENTS.md) |
+| [`tlaplus-tlx`](Formula/tlaplus-tlx.rb) | [tlaplus-x/tlx](https://github.com/tlaplus-x/tlx) (`MIT`) | `tlx` | Disambiguated formula name avoiding `homebrew/core/tlx` (zero link collision); offline locked Rust + Cranelift JIT TLA+ model checker (`deny_network_access!`); zero JVM, zero telemetry, zero dotfile writes; see [agent guide](docs/packages/tlaplus-tlx/AGENTS.md) |
 | [`tlauc`](Formula/tlauc.rb) | [tlaplus-community/tlauc](https://github.com/tlaplus-community/tlauc) (`MIT`) | `tlauc` | Locked crates.io Rust build (`--locked`); removes stray prebuilt Linux archive bundled in upstream crate; offline ASCII ↔ Unicode TLA+ conversion; zero network, zero telemetry, zero dotfile writes; see [agent guide](docs/packages/tlauc/AGENTS.md) |
 
 ### 2. JVM & Proof TLA+ Tooling
