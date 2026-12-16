@@ -11,6 +11,13 @@ class TlaRs < Formula
     strategy :crate
   end
 
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/tla-rs-0.24.12"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "fafe2f3b954752cd48e43a030f877e34854e6045110d8921c63d9770728f8800"
+    sha256 cellar: :any,                 arm64_linux:  "b7663db42d40ef98cb90d17c1c6b0afa4a9b51436395dcb22dd78edd9dc3ca73"
+    sha256 cellar: :any,                 x86_64_linux: "326d380983884111de511d49efef03b0695aceef9f9249058a3d16ad057f56ef"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
