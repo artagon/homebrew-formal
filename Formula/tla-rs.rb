@@ -1,14 +1,14 @@
 class TlaRs < Formula
   desc "Native Rust TLA+ model checker, interactive TUI, and stdio MCP server"
   homepage "https://github.com/fabracht/tla-rs"
-  url "https://github.com/fabracht/tla-rs/archive/refs/tags/v0.24.12.tar.gz"
-  sha256 "489871831ba2586a5a3571d8005a93f105d6158bb0d0ff0c85ca4e919c7c9669"
+  url "https://static.crates.io/crates/tla-checker/tla-checker-0.24.12.crate"
+  sha256 "9ce42fd94c184c7cdaf61ed979a0bdee195202562f083acc86d8d9d99865e485"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/fabracht/tla-rs.git", branch: "main"
 
   livecheck do
     url :stable
-    strategy :github_latest
+    strategy :crate
   end
 
   depends_on "rust" => :build
