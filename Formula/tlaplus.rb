@@ -172,7 +172,7 @@ class Tlaplus < Formula
     repl_out = pipe_output("#{bin}/tlarepl", "1 + 2\n")
     assert_match "3", repl_out
 
-    assert_match "TLA+ Formatter", shell_output("#{bin}/tlafmt-java --help 2>&1")
+    assert_match "TLA+ formatter", shell_output("#{bin}/tlafmt-java --help 2>&1")
 
     refute_path_exists dns_log
     refute_path_exists testpath/".tlaplus"
