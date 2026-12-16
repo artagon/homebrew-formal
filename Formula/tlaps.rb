@@ -13,8 +13,10 @@ class Tlaps < Formula
   on_macos do
     depends_on arch: :arm64
 
-    url "https://github.com/artagon/homebrew-formal/releases/download/mirror-tlapm-2026.12.16/tlapm-1.6.0-pre-arm64-darwin.tar.gz"
-    sha256 "2148c0922e8ba6ee8d8f43bb3a6607f635c536afe4e6336a2bb33697874fee9a"
+    on_arm do
+      url "https://github.com/artagon/homebrew-formal/releases/download/mirror-tlapm-2026.12.16/tlapm-1.6.0-pre-arm64-darwin.tar.gz"
+      sha256 "2148c0922e8ba6ee8d8f43bb3a6607f635c536afe4e6336a2bb33697874fee9a"
+    end
   end
 
   on_linux do
