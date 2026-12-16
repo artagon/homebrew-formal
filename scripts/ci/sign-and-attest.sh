@@ -28,12 +28,36 @@ upload_release_assets()
   local release_tag="$2"
   local clobber="$3"
   shift 3
+
+  # `gh release upload` percent-encodes local basenames when sending `?name=...`
+  # to uploads.github.com. Decode Homebrew's URL-encoded `%40`/`%2B` release
+  # filenames back to `@`/`+` in an ephemeral staging directory so GitHub stores
+  # the exact asset name that `.../releases/download/<tag>/<url_encoded>` resolves.
+  local stage_dir=""
+  stage_dir="$(mktemp -d "${RUNNER_TEMP:-/tmp}/gh-upload.XXXXXX")"
+  local -a upload_paths=()
+  local src="" base="" decoded=""
+  for src in "$@"
+  do
+    base="$(basename "${src}")"
+    decoded="${base//%40/@}"
+    decoded="${decoded//%2B/+}"
+    decoded="${decoded//%2b/+}"
+    if [[ "${decoded}" != "${base}" ]]
+    then
+      ln -sf "$(cd "$(dirname "${src}")" && pwd -P)/${base}" "${stage_dir}/${decoded}"
+      upload_paths+=("${stage_dir}/${decoded}")
+    else
+      upload_paths+=("${src}")
+    fi
+  done
+
   local -a args=(release upload "${release_tag}" --repo "${repo_slug}")
   if [[ "${clobber}" == "true" ]]
   then
     args+=(--clobber)
   fi
-  args+=(-- "$@")
+  args+=(-- ${upload_paths[@]+"${upload_paths[@]}"})
 
   local attempt=1
   local max_attempts=6
@@ -41,10 +65,12 @@ upload_release_assets()
   do
     if gh "${args[@]}"
     then
+      rm -rf -- "${stage_dir}"
       return 0
     fi
     if [[ "${attempt}" -ge "${max_attempts}" ]]
     then
+      rm -rf -- "${stage_dir}"
       return 1
     fi
     printf 'Retrying release upload for %s (attempt %d/%d) after eventual-consistency delay...\n' \
