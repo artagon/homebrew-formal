@@ -11,6 +11,7 @@ Verify bottles with `HOMEBREW_VERIFY_ATTESTATIONS=1` or
 | Package | Kind | Domain | Guide |
 | :--- | :--- | :--- | :--- |
 | `manyan` | Formula | 1 (Native Non-JVM TLA+) | [`docs/packages/manyan/AGENTS.md`](manyan/AGENTS.md) |
+| `tlauc` | Formula | 1 (Native Non-JVM TLA+) | [`docs/packages/tlauc/AGENTS.md`](tlauc/AGENTS.md) |
 | `z3@4.16` | Formula | 3 (Dafny & Pinned SMT Solvers) | [`docs/packages/z3@4.16/AGENTS.md`](z3@4.16/AGENTS.md) |
 
 For tap-wide hardening, bottle provenance, and maintenance invariants, see [`docs/agent-context.md`](../agent-context.md).
