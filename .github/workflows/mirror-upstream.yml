@@ -1,0 +1,74 @@
+# Mirrors mutable upstream 3-platform release assets (such as tlaplus/tlapm
+# 1.6.0-pre) into an immutable dated GitHub Release with before/after SHA-256
+# parity verification. Dispatched manually after E1.2 license clearance.
+name: Mirror upstream snapshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_repo:
+        description: Upstream GitHub repository (owner/repo)
+        required: true
+        default: tlaplus/tlapm
+        type: string
+      upstream_tag:
+        description: Mutable upstream release tag to snapshot
+        required: true
+        default: 1.6.0-pre
+        type: string
+      snapshot_tag:
+        description: Immutable destination release tag (defaults to mirror-tlapm-YYYY.MM.DD)
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: Verify digests without creating a release
+        required: false
+        default: false
+        type: boolean
+
+permissions: {}
+
+concurrency:
+  group: mirror-upstream-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+jobs:
+  mirror:
+    name: Snapshot upstream assets with digest parity
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write # Create immutable dated mirror release and upload verified assets
+    steps:
+      - name: Check out main
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Mirror upstream assets and verify before/after parity
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MIRROR_REPO: ${{ github.repository }}
+          UPSTREAM_REPO: ${{ inputs.upstream_repo }}
+          UPSTREAM_TAG: ${{ inputs.upstream_tag }}
+          SNAPSHOT_TAG: ${{ inputs.snapshot_tag }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(
+            --mirror-repo "${MIRROR_REPO}"
+            --upstream-repo "${UPSTREAM_REPO}"
+            --upstream-tag "${UPSTREAM_TAG}"
+          )
+          if [[ -n "${SNAPSHOT_TAG}" ]]; then
+            args+=(--snapshot-tag "${SNAPSHOT_TAG}")
+          fi
+          if [[ "${DRY_RUN}" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          ./scripts/ci/mirror-upstream.sh "${args[@]}"
