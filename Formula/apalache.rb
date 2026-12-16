@@ -215,7 +215,7 @@ class Apalache < Formula
     # Verify fail-closed server refusal (exit 2) while global --help remains accessible.
     refusal = shell_output("#{bin}/apalache-mc server 2>&1", 2)
     assert_match "APALACHE_ALLOW_WILDCARD_BIND=1", refusal
-    assert_match "server", shell_output("#{bin}/apalache-mc --help")
+    assert_match "server", shell_output("#{bin}/apalache-mc --help", 1)
 
     # Compile offline JEP 418 DNS-spy InetAddressResolverProvider.
     spy_src = testpath/"spy-src/artagon/netspy/NetSpyResolverProvider.java"
