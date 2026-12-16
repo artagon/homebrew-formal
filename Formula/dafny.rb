@@ -30,7 +30,7 @@ class Dafny < Formula
     inreplace "Source/DafnyCore/DafnyCore.csproj" do |s|
       s.gsub! "$(ProjectDir)/CoCo/Parser.frame", "$(ProjectDir)Coco/Parser.frame"
       s.gsub! "$(ProjectDir)/CoCo/Scanner.frame", "$(ProjectDir)Coco/Scanner.frame"
-      s.gsub! "$(ProjectDir)/CoCo/Copyright.frame", "$(ProjectDir)Coco/Copyright.frame"
+      s.gsub! "$(ProjectDir)/Coco/Copyright.frame", "$(ProjectDir)Coco/Copyright.frame"
     end
 
     # Fail fast if upstream DefaultZ3Version drifts from frozen z3@4.16.
