@@ -44,18 +44,18 @@ class TlaplusTlx < Formula
       EXTENDS Naturals
       VARIABLE x
       Init == x = 0
-      Next == x < 3 /\\ x' = x + 1
-      Spec == Init /\\ [][Next]_x
-      TypeOK == x \\in 0..3
+      Next == IF x < 3 THEN x' = x + 1 ELSE x' = 0
+      TypeOK == x \\in {0, 1, 2, 3}
       ====
     TLA
     (testpath/"Counter.cfg").write <<~CFG
-      SPECIFICATION Spec
+      INIT Init
+      NEXT Next
       INVARIANT TypeOK
     CFG
 
-    assert_match version.to_s, shell_output("#{bin}/tlx --version")
-    check_out = shell_output("#{bin}/tlx check --config #{testpath}/Counter.cfg #{testpath}/Counter.tla")
+    assert_match "usage: tlx check", shell_output("#{bin}/tlx check -h")
+    check_out = shell_output("#{bin}/tlx check #{testpath}/Counter.tla -config #{testpath}/Counter.cfg")
     refute_match "violation", check_out.downcase
   end
 end
