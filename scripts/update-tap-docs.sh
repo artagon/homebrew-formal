@@ -187,7 +187,8 @@ extract_version_from_url()
   local dl_re='releases/download/([^/]+)/'
   local archive_re='archive/(refs/tags/)?([^/]+/)*([^/]+)\.(tar\.gz|tar\.xz|tgz|zip)$'
   local npm_re='^https://registry\.npmjs\.org/(@[^/]+/)?([^/]+)/-/([^/]+)\.(tgz|tar\.gz)$'
-  local npm_ver_re='^[0-9][0-9A-Za-z.+_-]*$'
+  local crate_re='^https://static\.crates\.io/crates/([^/]+)/([^/]+)\.crate$'
+  local pkg_ver_re='^[0-9][0-9A-Za-z.+_-]*$'
   local tag_part=""
 
   if [[ "${raw_url}" =~ ${dl_re} ]]
@@ -204,9 +205,23 @@ extract_version_from_url()
     if [[ "${npm_stem}" == "${npm_pkg}-"* ]]
     then
       npm_ver="${npm_stem#"${npm_pkg}-"}"
-      if [[ "${npm_ver}" =~ ${npm_ver_re} ]]
+      if [[ "${npm_ver}" =~ ${pkg_ver_re} ]]
       then
         printf '%s\n' "${npm_ver}"
+        return 0
+      fi
+    fi
+  elif [[ "${raw_url}" =~ ${crate_re} ]]
+  then
+    local crate_pkg="${BASH_REMATCH[1]}"
+    local crate_stem="${BASH_REMATCH[2]}"
+    local crate_ver=""
+    if [[ "${crate_stem}" == "${crate_pkg}-"* ]]
+    then
+      crate_ver="${crate_stem#"${crate_pkg}-"}"
+      if [[ "${crate_ver}" =~ ${pkg_ver_re} ]]
+      then
+        printf '%s\n' "${crate_ver}"
         return 0
       fi
     fi
@@ -217,12 +232,16 @@ extract_version_from_url()
     local scoped_ver_re='(@|%40)([vV]?[0-9][0-9A-Za-z.+_-]*)$'
     local prefixed_ver_re='^[A-Za-z][A-Za-z0-9._-]*-[vV]([0-9][0-9A-Za-z.+_-]*)$'
     local plain_ver_re='^[vV]?[0-9]'
+    local formula_base="${formula%%@*}"
     if [[ "${tag_part}" =~ ${scoped_ver_re} ]]
     then
       tag_part="${BASH_REMATCH[2]}"
     elif [[ "${tag_part}" == "${formula}-"* ]]
     then
       tag_part="${tag_part#"${formula}-"}"
+    elif [[ "${formula_base}" != "${formula}" && "${tag_part}" == "${formula_base}-"* ]]
+    then
+      tag_part="${tag_part#"${formula_base}-"}"
     elif [[ ! "${tag_part}" =~ ${plain_ver_re} ]] && [[ "${tag_part}" =~ ${prefixed_ver_re} ]]
     then
       tag_part="${BASH_REMATCH[1]}"
