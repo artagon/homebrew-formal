@@ -24,11 +24,12 @@ Live formula definitions, upstream versions, SHA-256 checksums, and bottle prove
 <!-- BEGIN ABOUT_INVENTORY -->
 <!-- Auto-generated from Formula/*.rb and Casks/*.rb by scripts/update-tap-docs.sh (and refreshed automatically by publish.yml). Do not edit manually. -->
 
-This tap currently packages **1** tool: **1** formula (**1** bottled, **0** source-only) and **0** macOS casks.
+This tap currently packages **2** tools: **2** formulae (**2** bottled, **0** source-only) and **0** macOS casks.
 
 | Tool | Kind | Version | License | Bottles | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [`manyan`](Formula/manyan.rb) | Formula | `0.29.2` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [soasme/manyan](https://github.com/soasme/manyan) — Fast C11 TLC-compatible TLA+ model checker, symbolic checker, and linter |
+| [`z3@4.16`](Formula/z3@4.16.rb) | Formula | `4.16.0` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [Z3Prover/z3](https://github.com/Z3Prover/z3) — High-performance SMT solver frozen at 4.16.0 for Dafny DefaultZ3Version |
 <!-- END ABOUT_INVENTORY -->
 
 ## Pipeline & Verification
