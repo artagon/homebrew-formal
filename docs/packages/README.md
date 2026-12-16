@@ -10,7 +10,6 @@ Verify bottles with `HOMEBREW_VERIFY_ATTESTATIONS=1` or
 
 | Package | Kind | Domain | Guide |
 | :--- | :--- | :--- | :--- |
-
-*(Per-package guides are added alongside each published formula, starting with the `manyan` canary.)*
+| `manyan` | Formula | 1 (Native Non-JVM TLA+) | [`docs/packages/manyan/AGENTS.md`](manyan/AGENTS.md) |
 
 For tap-wide hardening, bottle provenance, and maintenance invariants, see [`docs/agent-context.md`](../agent-context.md).
