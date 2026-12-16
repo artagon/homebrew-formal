@@ -17,6 +17,10 @@ class Tlaps < Formula
   end
 
   on_linux do
+    depends_on "patchelf" => :build
+    depends_on "gmp"
+    depends_on "zlib-ng-compat"
+
     on_arm do
       url "https://github.com/artagon/homebrew-formal/releases/download/mirror-tlapm-2026.12.16/tlapm-1.6.0-pre-aarch64-linux-gnu.tar.gz"
       sha256 "b1910137d78a1548e02841a4ad76e244aa0901aceb9d3c9274cb8517f2334a08"
@@ -45,6 +49,49 @@ class Tlaps < Formula
 
     libexec.install "bin", "lib", "doc"
     prefix.install_symlink libexec/"doc/tlapm/LICENSE"
+
+    # Fix bundled binary linkage so `brew linkage --test` passes on both macOS and Linux:
+    # - macOS: Isabelle's polyimport/libgmp/libsha1 ship with /usr/local/lib and relative IDs.
+    # - Linux: ELF binaries linking libgmp/libz need HOMEBREW_PREFIX/lib in RUNPATH.
+    if OS.mac?
+      poly_dir = libexec/"lib/tlapm/backends/Isabelle-install/poly"
+      if (poly_dir/"libgmp.10.dylib").exist?
+        (poly_dir/"libgmp.10.dylib").ensure_writable do
+          MachO::Tools.change_dylib_id(poly_dir/"libgmp.10.dylib", "@rpath/libgmp.10.dylib")
+        end
+        if (poly_dir/"polyimport").exist?
+          (poly_dir/"polyimport").ensure_writable do
+            MachO::Tools.change_install_name(
+              poly_dir/"polyimport",
+              "/usr/local/lib/libgmp.10.dylib",
+              "@executable_path/libgmp.10.dylib",
+            )
+          end
+        end
+      end
+      if (poly_dir/"libsha1.so").exist?
+        (poly_dir/"libsha1.so").ensure_writable do
+          MachO::Tools.change_dylib_id(poly_dir/"libsha1.so", "@loader_path/libsha1.so")
+        end
+      end
+    else
+      lib_dir = (HOMEBREW_PREFIX/"lib").to_s
+      libexec.glob("**/*", File::FNM_DOTMATCH).each do |elf|
+        next if elf.symlink? || !elf.file? || elf.size < 4 || elf.binread(4) != "\x7fELF"
+
+        needed = Utils.safe_popen_read("patchelf", "--print-needed", elf).lines(chomp: true)
+        next unless needed.any? { |lib| lib.start_with?("libgmp.so", "libz.so") }
+
+        entries = Utils.safe_popen_read("patchelf", "--print-rpath", elf).chomp.split(":").reject(&:empty?)
+        next if entries.include?(lib_dir)
+
+        entries << lib_dir
+        chmod 0755, elf unless elf.writable?
+        system "patchelf", "--set-rpath", entries.join(":"), elf
+      rescue ErrorDuringExecution
+        next
+      end
+    end
 
     # Patch bundled SANY tla2tools.jar ExecutionStatisticsCollector.class so
     # --parser SANY cannot trigger upstream DNS/HTTPS telemetry by default.
