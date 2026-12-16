@@ -212,10 +212,10 @@ class Apalache < Formula
     assert_match "libz3", (pkgshare/"SOLVER_NOTICES.txt").read
     assert_match "libcvc5jni", (pkgshare/"SOLVER_NOTICES.txt").read
 
-    # Verify fail-closed server refusal (exit 2) while --help remains accessible.
+    # Verify fail-closed server refusal (exit 2) while global --help remains accessible.
     refusal = shell_output("#{bin}/apalache-mc server 2>&1", 2)
     assert_match "APALACHE_ALLOW_WILDCARD_BIND=1", refusal
-    assert_match "server", shell_output("#{bin}/apalache-mc server --help")
+    assert_match "server", shell_output("#{bin}/apalache-mc --help")
 
     # Compile offline JEP 418 DNS-spy InetAddressResolverProvider.
     spy_src = testpath/"spy-src/artagon/netspy/NetSpyResolverProvider.java"
