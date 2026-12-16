@@ -5,7 +5,7 @@
 [![Platforms: macOS arm64 & Linux arm64/x86_64](https://img.shields.io/badge/platforms-arm64__tahoe%20%7C%20arm64__linux%20%7C%20x86__64__linux-0969da)](https://github.com/artagon/homebrew-formal/releases)
 <!-- BEGIN TAP_BADGES -->
 <!-- Auto-generated from Formula/*.rb and Casks/*.rb by scripts/update-tap-docs.sh (and refreshed automatically by publish.yml). Do not edit manually. -->
-[![Formulae: 0](https://img.shields.io/badge/formulae-0-8250df)](#complete-formula--cask-inventory)
+[![Formulae: 1](https://img.shields.io/badge/formulae-1-8250df)](#complete-formula--cask-inventory)
 [![Casks: 0](https://img.shields.io/badge/casks-0-bf3989)](#complete-formula--cask-inventory)
 <!-- END TAP_BADGES -->
 [![License: MIT](https://img.shields.io/badge/tap%20license-MIT-57606a)](ABOUT.md#authors--license)
@@ -83,12 +83,13 @@ Formulae are published one-by-one through `.github/workflows/publish.yml` starti
 <!-- BEGIN TAP_INVENTORY -->
 <!-- Auto-generated from Formula/*.rb and Casks/*.rb by scripts/update-tap-docs.sh (and refreshed automatically by publish.yml). Do not edit manually. -->
 
-Total packaged tools: **0** (**0** formulae: **0** bottled, **0** source-only; **0** macOS casks).
+Total packaged tool: **1** (**1** formula: **1** bottled, **0** source-only; **0** macOS casks).
 
-### Formulae (0)
+### Formulae (1)
 
 | Formula | Version | License | Bottles | Description |
 | :--- | :--- | :--- | :--- | :--- |
+| [`manyan`](Formula/manyan.rb) | `0.29.2` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [soasme/manyan](https://github.com/soasme/manyan) — Fast C11 TLC-compatible TLA+ model checker, symbolic checker, and linter |
 <!-- END TAP_INVENTORY -->
 
 ---
@@ -181,6 +182,9 @@ All published bottles are attested on `refs/heads/main` and indexed in the [GitH
 
 | Formula | Platform & Version | Bottle & SHA-256 | Provenance Certificates & Proofs | Signed SBOMs |
 | :--- | :--- | :--- | :--- | :--- |
+| [`manyan`](Formula/manyan.rb) | `arm64_tahoe` · `0.29.2` | [Release](https://github.com/artagon/homebrew-formal/releases/tag/manyan-0.29.2) · [Bottle](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_tahoe.bottle.tar.gz) · [`88341e045755…`](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_tahoe.bottle.tar.gz.sha256) | [SLSA v1](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_tahoe.bottle.tar.gz.intoto.jsonl) · [Lineage v1](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_tahoe.bottle.tar.gz.lineage.intoto.jsonl) · [Sigstore](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_tahoe.bottle.tar.gz.sigstore.json) · [Summary](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_tahoe.bottle.tar.gz.provenance.json) · [API Proof](https://api.github.com/repos/artagon/homebrew-formal/attestations/sha256:88341e045755c10b043289d25ea71561b6627c72fba1070c57508daab4a59010) | [SPDX 2.3](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_tahoe.bottle.tar.gz.spdx.json) · [SPDX Sig](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_tahoe.bottle.tar.gz.spdx.sigstore.json) · [CycloneDX 1.6](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_tahoe.bottle.tar.gz.cdx.json) |
+| [`manyan`](Formula/manyan.rb) | `arm64_linux` · `0.29.2` | [Release](https://github.com/artagon/homebrew-formal/releases/tag/manyan-0.29.2) · [Bottle](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_linux.bottle.tar.gz) · [`323fb1f0e08c…`](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_linux.bottle.tar.gz.sha256) | [SLSA v1](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_linux.bottle.tar.gz.intoto.jsonl) · [Lineage v1](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_linux.bottle.tar.gz.lineage.intoto.jsonl) · [Sigstore](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_linux.bottle.tar.gz.sigstore.json) · [Summary](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_linux.bottle.tar.gz.provenance.json) · [API Proof](https://api.github.com/repos/artagon/homebrew-formal/attestations/sha256:323fb1f0e08c1b54a035bffe2d93a1457c5f3729a5a5a18efba3eced3598c672) | [SPDX 2.3](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_linux.bottle.tar.gz.spdx.json) · [SPDX Sig](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_linux.bottle.tar.gz.spdx.sigstore.json) · [CycloneDX 1.6](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.arm64_linux.bottle.tar.gz.cdx.json) |
+| [`manyan`](Formula/manyan.rb) | `x86_64_linux` · `0.29.2` | [Release](https://github.com/artagon/homebrew-formal/releases/tag/manyan-0.29.2) · [Bottle](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.x86_64_linux.bottle.tar.gz) · [`d9bd212c568b…`](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.x86_64_linux.bottle.tar.gz.sha256) | [SLSA v1](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.x86_64_linux.bottle.tar.gz.intoto.jsonl) · [Lineage v1](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.x86_64_linux.bottle.tar.gz.lineage.intoto.jsonl) · [Sigstore](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.x86_64_linux.bottle.tar.gz.sigstore.json) · [Summary](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.x86_64_linux.bottle.tar.gz.provenance.json) · [API Proof](https://api.github.com/repos/artagon/homebrew-formal/attestations/sha256:d9bd212c568b95a644806682b8b059c8c4cfa2fdbc1a0b0ebaef65c866e8e59c) | [SPDX 2.3](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.x86_64_linux.bottle.tar.gz.spdx.json) · [SPDX Sig](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.x86_64_linux.bottle.tar.gz.spdx.sigstore.json) · [CycloneDX 1.6](https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2/manyan-0.29.2.x86_64_linux.bottle.tar.gz.cdx.json) |
 <!-- END BOTTLE_PROVENANCE_TABLE -->
 
 </details>
