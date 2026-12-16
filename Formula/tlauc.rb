@@ -1,14 +1,14 @@
 class Tlauc < Formula
   desc "Convert TLA+ specifications between ASCII and Unicode mathematical notation"
   homepage "https://github.com/tlaplus-community/tlauc"
-  url "https://github.com/tlaplus-community/tlauc/archive/refs/tags/1.1.0.tar.gz"
-  sha256 "5c7cfcb3a8a45f9fa5b4e14cf710f0d57470fbd89103ce42031bef05ae250be9"
+  url "https://static.crates.io/crates/tlauc/tlauc-1.1.0.crate"
+  sha256 "5945e68248fe3d12b33984fbb8d540af894f43bdacaed3145c0c5ec21c59b480"
   license "MIT"
   head "https://github.com/tlaplus-community/tlauc.git", branch: "main"
 
   livecheck do
     url :stable
-    strategy :github_latest
+    strategy :crate
   end
 
   depends_on "rust" => :build
@@ -20,6 +20,8 @@ class Tlauc < Formula
   end
 
   def install
+    # Upstream crate tarball accidentally embeds an unused prebuilt Linux tarball.
+    rm("tlauc-linux.tar.gz") if File.exist?("tlauc-linux.tar.gz")
     system "cargo", "install", *std_cargo_args
   end
 
