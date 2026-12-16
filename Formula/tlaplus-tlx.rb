@@ -11,6 +11,13 @@ class TlaplusTlx < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/tlaplus-tlx-0.3.1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "281d3592c01ec2086c1beeee97002e35b9f7aeda9189c4d492e2a246d98cda15"
+    sha256 cellar: :any,                 arm64_linux:  "f0e1915c62b82b84583ab248f475e0241d6eb86cc95b1b321daded679418d98c"
+    sha256 cellar: :any,                 x86_64_linux: "0291e078ce9e67915f90c70d52e4a5d2f8167514f7365e940c15e31fa6c4fae9"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
