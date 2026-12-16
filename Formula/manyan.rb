@@ -11,6 +11,13 @@ class Manyan < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/manyan-0.29.2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "88341e045755c10b043289d25ea71561b6627c72fba1070c57508daab4a59010"
+    sha256 cellar: :any,                 arm64_linux:  "323fb1f0e08c1b54a035bffe2d93a1457c5f3729a5a5a18efba3eced3598c672"
+    sha256 cellar: :any,                 x86_64_linux: "d9bd212c568b95a644806682b8b059c8c4cfa2fdbc1a0b0ebaef65c866e8e59c"
+  end
+
   def install
     # Disable PGO training so bottles remain deterministic across platforms.
     system "make", "CC=#{ENV.cc}", "PYTHON=", "PREFIX=#{prefix}", "install"
