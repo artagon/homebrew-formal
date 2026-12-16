@@ -1,0 +1,122 @@
+class TlaRs < Formula
+  desc "Native Rust TLA+ model checker, interactive TUI, and stdio MCP server"
+  homepage "https://github.com/fabracht/tla-rs"
+  url "https://github.com/fabracht/tla-rs/archive/refs/tags/v0.24.12.tar.gz"
+  sha256 "489871831ba2586a5a3571d8005a93f105d6158bb0d0ff0c85ca4e919c7c9669"
+  license any_of: ["MIT", "Apache-2.0"]
+  head "https://github.com/fabracht/tla-rs.git", branch: "main"
+
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
+  depends_on "rust" => :build
+
+  deny_network_access!
+
+  def fetch
+    system "cargo", "fetch", *std_cargo_fetch_args
+  end
+
+  def install
+    system "cargo", "install", *std_cargo_args
+  end
+
+  def caveats
+    <<~EOS
+      Homebrew manages upgrades via:
+        brew upgrade artagon/formal/tla-rs
+
+      Installed binaries:
+        tla      Native Rust TLA+ checker and interactive TUI (`-i`)
+        tla-mcp  Zero-network stdio MCP server (`#{opt_bin}/tla-mcp`)
+
+      `tla-mcp` `check_spec` requires explicit `max_states`, `max_depth`, and
+      `max_seconds` bounds (no unbounded defaults). This formula makes zero
+      network calls and does not modify any user or agent configuration files.
+    EOS
+  end
+
+  test do
+    require "open3"
+    require "timeout"
+
+    ENV["HOME"] = testpath.to_s
+    (testpath/"Counter.tla").write <<~TLA
+      ---- MODULE Counter ----
+      EXTENDS Naturals
+      VARIABLE x
+      Init == x = 0
+      Next == x < 3 /\\ x' = x + 1
+      Spec == Init /\\ [][Next]_x
+      TypeOK == x \\in 0..3
+      ====
+    TLA
+    (testpath/"Counter.cfg").write <<~CFG
+      SPECIFICATION Spec
+      INVARIANT TypeOK
+    CFG
+
+    assert_match version.to_s, shell_output("#{bin}/tla --version")
+    val_out = shell_output("#{bin}/tla #{testpath}/Counter.tla --validate")
+    refute_match "error", val_out.downcase
+
+    init_req = {
+      jsonrpc: "2.0",
+      id:      1,
+      method:  "initialize",
+      params:  {
+        protocolVersion: "2025-06-18",
+        capabilities:    {},
+        clientInfo:      { name: "homebrew", version: "1" },
+      },
+    }.to_json
+    inited = { jsonrpc: "2.0", method: "notifications/initialized" }.to_json
+    list_req = { jsonrpc: "2.0", id: 2, method: "tools/list" }.to_json
+    unbounded_req = {
+      jsonrpc: "2.0",
+      id:      3,
+      method:  "tools/call",
+      params:  {
+        name:      "check_spec",
+        arguments: {
+          spec: (testpath/"Counter.tla").read,
+          cfg:  (testpath/"Counter.cfg").read,
+        },
+      },
+    }.to_json
+
+    Open3.popen3((bin/"tla-mcp").to_s) do |stdin, stdout, _stderr, wait_thr|
+      Timeout.timeout(20) do
+        stdin.puts init_req
+        stdin.flush
+        init_resp = JSON.parse(stdout.gets)
+        assert_equal 1, init_resp["id"]
+
+        stdin.puts inited
+        stdin.puts list_req
+        stdin.flush
+        list_resp = JSON.parse(stdout.gets)
+        tool_names = list_resp.dig("result", "tools").map { |t| t["name"] }
+        assert_includes tool_names, "validate_spec"
+        assert_includes tool_names, "check_spec"
+
+        stdin.puts unbounded_req
+        stdin.flush
+        bound_resp = JSON.parse(stdout.gets)
+        assert_equal 3, bound_resp["id"]
+        assert(bound_resp.key?("error") || bound_resp.dig("result", "isError") == true,
+               "Expected check_spec without bounds to be rejected, got: #{bound_resp}")
+
+        stdin.close
+        wait_thr.value
+      end
+    ensure
+      if wait_thr.alive?
+        Process.kill("KILL", wait_thr.pid)
+        wait_thr.value
+      end
+    end
+  end
+end
