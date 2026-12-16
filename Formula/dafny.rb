@@ -247,7 +247,7 @@ class Dafny < Formula
     DAFNY
 
     verify_out = shell_output("#{bin}/dafny verify #{testpath}/Hello.dfy")
-    assert_match "1 verified, 0 errors", verify_out
+    assert_match "2 verified, 0 errors", verify_out
 
     audit_out = shell_output("#{bin}/dafny audit #{testpath}/Hello.dfy")
     assert_match "0 findings", audit_out
@@ -261,7 +261,7 @@ class Dafny < Formula
     (hostile_bin/"z3").write "#!/bin/sh\necho HOSTILE_Z3 >&2\nexit 99\n"
     chmod 0755, hostile_bin/"z3"
     with_env(PATH: "#{hostile_bin}:#{ENV["PATH"]}") do
-      assert_match "1 verified, 0 errors", shell_output("#{bin}/dafny verify #{testpath}/Hello.dfy")
+      assert_match "2 verified, 0 errors", shell_output("#{bin}/dafny verify #{testpath}/Hello.dfy")
     end
 
     # Missing pinned Z3 must fail closed with exit code 2.
