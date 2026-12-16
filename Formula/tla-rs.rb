@@ -81,8 +81,22 @@ class TlaRs < Formula
       params:  {
         name:      "check_spec",
         arguments: {
-          spec: (testpath/"Counter.tla").read,
-          cfg:  (testpath/"Counter.cfg").read,
+          spec_path: (testpath/"Counter.tla").to_s,
+        },
+      },
+    }.to_json
+    bounded_req = {
+      jsonrpc: "2.0",
+      id:      4,
+      method:  "tools/call",
+      params:  {
+        name:      "check_spec",
+        arguments: {
+          spec_path:   (testpath/"Counter.tla").to_s,
+          config_path: (testpath/"Counter.cfg").to_s,
+          max_states:  1000,
+          max_depth:   20,
+          max_seconds: 10,
         },
       },
     }.to_json
@@ -108,6 +122,13 @@ class TlaRs < Formula
         assert_equal 3, bound_resp["id"]
         assert(bound_resp.key?("error") || bound_resp.dig("result", "isError") == true,
                "Expected check_spec without bounds to be rejected, got: #{bound_resp}")
+
+        stdin.puts bounded_req
+        stdin.flush
+        ok_resp = JSON.parse(stdout.gets)
+        assert_equal 4, ok_resp["id"]
+        refute ok_resp.key?("error"), "Expected budgeted check_spec to succeed, got: #{ok_resp}"
+        refute_equal true, ok_resp.dig("result", "isError")
 
         stdin.close
         wait_thr.value
