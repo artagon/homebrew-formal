@@ -194,6 +194,55 @@ EOF
   grep -Fq "docs/packages/orphan/AGENTS.md" <<<"${err}"
 }
 
+verify_version_extraction_fixtures() {
+  local shell_bin="$1"
+  local repo="${BATS_TEST_TMPDIR}/fixture-version-extraction"
+  mkdir -p "${repo}/Formula" "${repo}/Casks"
+
+  cat >"${repo}/Formula/z3@4.16.rb" <<'EOF'
+class Z3AT416 < Formula
+  desc "Versioned Z3 fixture"
+  homepage "https://github.com/Z3Prover/z3"
+  url "https://github.com/Z3Prover/z3/archive/refs/tags/z3-4.16.0.tar.gz"
+  sha256 "1111111111111111111111111111111111111111111111111111111111111111"
+  license "MIT"
+
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/z3@4.16-4.16.0"
+    sha256 cellar: :any, arm64_tahoe: "2222222222222222222222222222222222222222222222222222222222222222"
+  end
+end
+EOF
+
+  cat >"${repo}/Formula/tla-rs.rb" <<'EOF'
+class TlaRs < Formula
+  desc "Crates.io fixture"
+  homepage "https://github.com/fabracht/tla-rs"
+  url "https://static.crates.io/crates/tla-checker/tla-checker-0.24.12.crate"
+  sha256 "3333333333333333333333333333333333333333333333333333333333333333"
+  license "MIT"
+
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/tla-rs-0.24.12"
+    sha256 cellar: :any, arm64_tahoe: "4444444444444444444444444444444444444444444444444444444444444444"
+  end
+end
+EOF
+
+  local prov_json=""
+  prov_json="$(PROVENANCE_REPO_ROOT="${repo}" "${shell_bin}" "${TAP_DOCS_REPO_ROOT_LIVE}/scripts/verify-provenance.sh" --parse-only --all-tags --json)"
+  jq -e '.ok == true and (.results | length == 2)' <<<"${prov_json}" >/dev/null
+  jq -e '.results[] | select(.formula == "z3@4.16" and .version == "4.16.0" and .release_tag == "z3@4.16-4.16.0")' <<<"${prov_json}" >/dev/null
+  jq -e '.results[] | select(.formula == "tla-rs" and .version == "0.24.12" and .release_tag == "tla-rs-0.24.12")' <<<"${prov_json}" >/dev/null
+
+  local docs_out=""
+  docs_out="$(TAP_DOCS_REPO_ROOT="${repo}" "${shell_bin}" "${TAP_DOCS_UPDATE_SCRIPT}" --stdout)"
+  # shellcheck disable=SC2016
+  grep -Fq '| [`z3@4.16`](Formula/z3@4.16.rb) | `4.16.0` |' <<<"${docs_out}"
+  # shellcheck disable=SC2016
+  grep -Fq '| [`tla-rs`](Formula/tla-rs.rb) | `0.24.12` |' <<<"${docs_out}"
+}
+
 @test "bash 3.2: live README.md and ABOUT.md pass update-tap-docs.sh and update-readme-bottles.sh --check" {
   TAP_DOCS_REPO_ROOT="${TAP_DOCS_REPO_ROOT_LIVE}" "${TAP_DOCS_BASH32}" "${TAP_DOCS_UPDATE_SCRIPT}" --check
   PROVENANCE_REPO_ROOT="${TAP_DOCS_REPO_ROOT_LIVE}" README_BOTTLES_FILE="${TAP_DOCS_REPO_ROOT_LIVE}/README.md" \
@@ -208,6 +257,10 @@ EOF
   verify_negative_fixtures "${TAP_DOCS_BASH32}"
 }
 
+@test "bash 3.2: version extraction handles versioned @ formulae and crates.io .crate URLs" {
+  verify_version_extraction_fixtures "${TAP_DOCS_BASH32}"
+}
+
 @test "bash 5+: live README.md and ABOUT.md pass update-tap-docs.sh and update-readme-bottles.sh --check" {
   TAP_DOCS_REPO_ROOT="${TAP_DOCS_REPO_ROOT_LIVE}" "${TAP_DOCS_MODERN_BASH}" "${TAP_DOCS_UPDATE_SCRIPT}" --check
   PROVENANCE_REPO_ROOT="${TAP_DOCS_REPO_ROOT_LIVE}" README_BOTTLES_FILE="${TAP_DOCS_REPO_ROOT_LIVE}/README.md" \
@@ -220,4 +273,8 @@ EOF
 
 @test "bash 5+: negative fixtures reject missing catalog entries, stale counts, and unlinked package guides" {
   verify_negative_fixtures "${TAP_DOCS_MODERN_BASH}"
+}
+
+@test "bash 5+: version extraction handles versioned @ formulae and crates.io .crate URLs" {
+  verify_version_extraction_fixtures "${TAP_DOCS_MODERN_BASH}"
 }
