@@ -15,9 +15,9 @@ class Tlaplus < Formula
   depends_on "openjdk"
 
   resource "community-modules" do
-    url "https://github.com/tlaplus/CommunityModules/releases/download/202612160103/CommunityModules-deps.jar"
+    url "https://github.com/tlaplus/CommunityModules/releases/download/202612160103/CommunityModules-deps.jar",
+        using: :nounzip
     sha256 "60d010f11a2711cd9848d52add7cee0493e235e6b67f00b078c594626cf48eb8"
-    using :nounzip
   end
 
   # Disable upstream ExecutionStatisticsCollector DNS/HTTPS telemetry by default
