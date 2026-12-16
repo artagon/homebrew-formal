@@ -24,11 +24,12 @@ Live formula definitions, upstream versions, SHA-256 checksums, and bottle prove
 <!-- BEGIN ABOUT_INVENTORY -->
 <!-- Auto-generated from Formula/*.rb and Casks/*.rb by scripts/update-tap-docs.sh (and refreshed automatically by publish.yml). Do not edit manually. -->
 
-This tap currently packages **3** tools: **3** formulae (**3** bottled, **0** source-only) and **0** macOS casks.
+This tap currently packages **4** tools: **4** formulae (**4** bottled, **0** source-only) and **0** macOS casks.
 
 | Tool | Kind | Version | License | Bottles | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [`manyan`](Formula/manyan.rb) | Formula | `0.29.2` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [soasme/manyan](https://github.com/soasme/manyan) — Fast C11 TLC-compatible TLA+ model checker, symbolic checker, and linter |
+| [`tla-rs`](Formula/tla-rs.rb) | Formula | `0.24.12` | `MIT OR Apache-2.0` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [fabracht/tla-rs](https://github.com/fabracht/tla-rs) — Native Rust TLA+ model checker, interactive TUI, and stdio MCP server |
 | [`tlauc`](Formula/tlauc.rb) | Formula | `1.1.0` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [tlaplus-community/tlauc](https://github.com/tlaplus-community/tlauc) — Convert TLA+ specifications between ASCII and Unicode mathematical notation |
 | [`z3@4.16`](Formula/z3@4.16.rb) | Formula | `4.16.0` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [Z3Prover/z3](https://github.com/Z3Prover/z3) — High-performance SMT solver frozen at 4.16.0 for Dafny DefaultZ3Version |
 <!-- END ABOUT_INVENTORY -->
