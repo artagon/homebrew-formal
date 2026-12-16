@@ -33,12 +33,16 @@ class Tlaplus < Formula
     ENV["JAVA_HOME"] = Language::Java.java_home
 
     cd "tlatools/org.lamport.tlatools" do
-      system "ant", "-f", "customBuild.xml",
-             "-Dgit.shortRevision=7c00e6c4f31e",
-             "-Dgit.tag=#{version}",
-             "-Dgit.branch=main",
-             "-DBuild-Rev=#{version}",
-             "compile", "dist"
+      ant_props = [
+        "-f", "customBuild.xml",
+        "-Dgit.shortRevision=7c00e6c4f31e",
+        "-Dgit.tag=#{version}",
+        "-Dgit.branch=main",
+        "-DBuild-Rev=#{version}"
+      ]
+      system "ant", *ant_props, "compile"
+      mkdir_p "test-class"
+      system "ant", *ant_props, "dist"
       libexec.install "dist/tla2tools.jar"
     end
 
