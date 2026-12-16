@@ -51,7 +51,9 @@ class TreeSitterTlaplusCfg < Formula
     tree = shell_output(
       "tree-sitter parse --lib-path #{library} --lang-name tlaplus_cfg #{testpath}/Counter.cfg",
     )
-    assert_match "INVARIANT", tree
+    assert_match "specification", tree
+    assert_match "invariants", tree
+    assert_match "check_deadlock", tree
     refute_match "ERROR", tree
   end
 end
