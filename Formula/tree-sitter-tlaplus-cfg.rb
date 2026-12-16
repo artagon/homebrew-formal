@@ -33,7 +33,7 @@ class TreeSitterTlaplusCfg < Formula
       Load dynamically in `ast-grep` (`sgconfig.yml`) with `--custom-languages allow`
       (scope `.cfg` paths in polyglot repositories using rule `files:` filters):
         customLanguages:
-          tlaplus_cfg:
+          tlapluscfg:
             libraryPath: #{opt_lib}/#{shared_library("libtree-sitter-tlaplus-cfg")}
             languageSymbol: tree_sitter_tlaplus_cfg
             extensions: [cfg]
