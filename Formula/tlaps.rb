@@ -1,7 +1,9 @@
 class Tlaps < Formula
   desc "TLA+ Proof System (tlapm, tlapm_lsp, translate) with bundled backends"
   homepage "https://proofs.tlapl.us/"
+  url "https://github.com/artagon/homebrew-formal/releases/download/mirror-tlapm-2026.12.16/tlapm-1.6.0-pre-arm64-darwin.tar.gz"
   version "1.6.0-pre.20261216"
+  sha256 "2148c0922e8ba6ee8d8f43bb3a6607f635c536afe4e6336a2bb33697874fee9a"
   license all_of: ["BSD-2-Clause", "MIT", "BSD-3-Clause", "LGPL-2.1-or-later"]
 
   livecheck do
@@ -12,11 +14,6 @@ class Tlaps < Formula
 
   on_macos do
     depends_on arch: :arm64
-
-    on_arm do
-      url "https://github.com/artagon/homebrew-formal/releases/download/mirror-tlapm-2026.12.16/tlapm-1.6.0-pre-arm64-darwin.tar.gz"
-      sha256 "2148c0922e8ba6ee8d8f43bb3a6607f635c536afe4e6336a2bb33697874fee9a"
-    end
   end
 
   on_linux do
