@@ -11,6 +11,13 @@ class Tlauc < Formula
     strategy :crate
   end
 
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/tlauc-1.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "86a9f81f7fe7db9b2f9c5eddb9b6ca03624db6fe7fbd84494efef65b9ccbf891"
+    sha256 cellar: :any,                 arm64_linux:  "17a4359e1ac49fd415c27bce1586126405953a61516a45b3c4677126237545e9"
+    sha256 cellar: :any,                 x86_64_linux: "186d1565786ded0a46b9cd48b4dfae57b2246dc1bb7b6470eb4707cedbcc6fc8"
+  end
+
   depends_on "rust" => :build
 
   deny_network_access!
