@@ -50,11 +50,11 @@ current and future formulae in this tap.
 
 ## Domain Taxonomy
 
-The tap organizes all **0** tools (**0** formulae + **0** macOS casks) into three capability layers:
+The tap organizes all **1** tool (**1** formula + **0** macOS casks) into three capability layers:
 
 | Layer | Domain | Kind & Count | Primary Role |
 | :--- | :--- | :--- | :--- |
-| **1** | Native Non-JVM TLA+ Tooling | 0 formulae | Fast C11/Rust TLA+ parsers, checkers, linters, ASCII/Unicode converters, and stdio MCP servers |
+| **1** | Native Non-JVM TLA+ Tooling | 1 formula | Fast C11/Rust TLA+ parsers, checkers, linters, ASCII/Unicode converters, and stdio MCP servers |
 | **2** | JVM & Proof TLA+ Tooling | 0 formulae | Telemetry-hardened CalVer TLA+ tools (TLC/SANY/PlusCal), Apalache symbolic checker, and TLAPS proof tooling |
 | **3** | Dafny & Pinned SMT Solvers | 0 formulae | Keg-only frozen Z3 solver pins and `.NET 10` Dafny verification toolchains |
 
@@ -66,7 +66,9 @@ Formulae are published one-by-one through `.github/workflows/publish.yml` starti
 
 ### 1. Native Non-JVM TLA+ Tooling
 
-*(Awaiting initial canary publication.)*
+| Formula | Upstream & License | Binaries & Assets | Tap Build & Runtime Hardening |
+| :--- | :--- | :--- | :--- |
+| [`manyan`](Formula/manyan.rb) | [soasme/manyan](https://github.com/soasme/manyan) (`MIT`) | `manyan`, `include/manyan*.h`, `pkgshare/examples` | Deterministic C11 build (`PYTHON=` disables nondeterministic PGO); offline TLC-compatible explicit checking, `-symbolic` BMC, `-lint`, `-fmt`; zero network, zero JVM, zero dotfile writes; see [agent guide](docs/packages/manyan/AGENTS.md) |
 
 ### 2. JVM & Proof TLA+ Tooling
 

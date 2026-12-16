@@ -15,7 +15,7 @@ Live formula definitions, upstream versions, SHA-256 checksums, and bottle prove
 
 ## Capability Domains
 
-1. **Native Non-JVM TLA+ Tooling** (`0` formulae) — fast C11 and Rust TLA+ parsers, model checkers, linters, converters, and stdio MCP servers
+1. **Native Non-JVM TLA+ Tooling** (`1` formula) — fast C11 and Rust TLA+ parsers, model checkers, linters, converters, and stdio MCP servers
 2. **JVM & Proof TLA+ Tooling** (`0` formulae) — telemetry-hardened CalVer TLA+ tools, Apalache symbolic checker, and TLAPS proof tooling
 3. **Dafny & Pinned SMT Solvers** (`0` formulae) — keg-only frozen Z3 solver pins and `.NET 10` Dafny verification toolchains
 
