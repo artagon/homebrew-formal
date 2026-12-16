@@ -1,0 +1,54 @@
+# About — Artagon Formal Verification Homebrew Tap (`artagon/formal`)
+
+## Overview
+
+`artagon/formal` is a dedicated Homebrew tap shipping formal-verification compilers, model checkers, theorem provers, pinned SMT solvers, and toolchain-coupled TLA+ MCP servers. Published bottles target macOS (`arm64_tahoe`) and Linux (`arm64_linux`, `x86_64_linux`; see [`README.md`](README.md) for per-formula platform coverage) with ref-bound SLSA v1 provenance, signed build lineage, keyless Sigstore `cosign` v3 bundles, and SPDX 2.3 + CycloneDX 1.6 SBOMs.
+
+Live formula definitions, upstream versions, SHA-256 checksums, and bottle provenance links live in [`Formula/*.rb`](Formula) and [`README.md`](README.md).
+
+## Design Guarantees
+
+- **Zero live dotfile or agent-config mutation**: `brew install`, `brew upgrade`, and `brew uninstall` never edit `~/.claude*`, `~/.codex*`, `~/.gemini*`, `~/.config/*`, `~/.tlaplus/*`, or shell profiles.
+- **Hardened local-first & telemetry-off defaults**: Source patches and `/bin/bash` 3.2+ wrappers suppress upstream execution telemetry, DNS beacons, startup version checks, and unsolicited remote calls, default local servers to `127.0.0.1` (or fail closed when wildcard binding cannot be restricted), and keep upgrades owned by `brew`.
+- **Immutable upstream pinning & exact solver locks**: Formulae pin immutable upstream tags (never mutable or force-moved tags) and bind exact solver versions (such as keg-only frozen Z3 versions) with fail-closed wrapper checks.
+- **Isolated cryptographic supply-chain provenance**: Staging, OIDC signing (`artagon/homebrew-formal/.github/workflows/sign-bottles.yml@refs/heads/main`), and fast-forward publishing are privilege-separated across workflows and verifiable online (`brew verify`, `HOMEBREW_VERIFY_ATTESTATIONS=1`) or air-gapped offline (`scripts/verify-provenance.sh --offline`).
+
+## Capability Domains
+
+1. **Native Non-JVM TLA+ Tooling** (`0` formulae) — fast C11 and Rust TLA+ parsers, model checkers, linters, converters, and stdio MCP servers
+2. **JVM & Proof TLA+ Tooling** (`0` formulae) — telemetry-hardened CalVer TLA+ tools, Apalache symbolic checker, and TLAPS proof tooling
+3. **Dafny & Pinned SMT Solvers** (`0` formulae) — keg-only frozen Z3 solver pins and `.NET 10` Dafny verification toolchains
+
+## Packaged Tools
+
+<!-- BEGIN ABOUT_INVENTORY -->
+<!-- Auto-generated from Formula/*.rb and Casks/*.rb by scripts/update-tap-docs.sh (and refreshed automatically by publish.yml). Do not edit manually. -->
+
+This tap currently packages **0** tools: **0** formulae (**0** bottled, **0** source-only) and **0** macOS casks.
+
+| Tool | Kind | Version | License | Bottles | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+<!-- END ABOUT_INVENTORY -->
+
+## Pipeline & Verification
+
+- **Continuous verification**: Pull requests run `lint` (`ubuntu-24.04`), structural `ast-grep` rules ([`sgconfig.yml`](sgconfig.yml)), isolated `bats-core` suites ([`tests/verify_provenance.bats`](tests/verify_provenance.bats), [`tests/ci_workflow_plan.bats`](tests/ci_workflow_plan.bats), [`tests/update_tap_docs.bats`](tests/update_tap_docs.bats), and — on docs/workflow PRs and `push` to `main` — [`tests/tap_docs.bats`](tests/tap_docs.bats)), and Linux `brew test-bot` builds (`ubuntu-24.04`, `ubuntu-24.04-arm`) via [`.github/workflows/tests.yml`](.github/workflows/tests.yml), opting into `macos-26` (`arm64_tahoe`) bottle builds via `include_macos=true` or the `build-macos-bottles` PR label before publishing.
+- **Automated publishing & daily livecheck**: Bottles are attested via [`.github/workflows/sign-bottles.yml`](.github/workflows/sign-bottles.yml), published atomically through [`.github/workflows/publish.yml`](.github/workflows/publish.yml) (with backfill via [`.github/workflows/attest.yml`](.github/workflows/attest.yml)), and checked daily for upstream releases via [`.github/workflows/autobump.yml`](.github/workflows/autobump.yml).
+
+## Quick Links
+
+- [`README.md`](README.md) — quickstart, 3-domain taxonomy, formula catalog, complete inventory, and bottle provenance table
+- [`docs/packages/README.md`](docs/packages/README.md) — per-package `AGENTS.md` guides with configuration paths, upstream vs. tap-hardened defaults, and verification notes
+- [`AGENTS.md`](AGENTS.md) & [`CLAUDE.md`](CLAUDE.md) — tap maintenance contract for contributors and coding agents
+- [`TOOLS.md`](TOOLS.md) & [`docs/ast-grep.md`](docs/ast-grep.md) — static-analysis boundaries and structural `ast-grep` rules
+- [`docs/agent-context.md`](docs/agent-context.md) — formula hardening, telemetry patching, autobump mechanics, bottle publishing, and workflow security
+- [`tests/README.md`](tests/README.md) — isolated `/bin/bash` 3.2 and Bash 5+ provenance, planner, and tap-docs `bats-core` test suites
+- [`scripts/verify-provenance.sh`](scripts/verify-provenance.sh), [`scripts/update-tap-docs.sh`](scripts/update-tap-docs.sh), & [`scripts/autobump.sh`](scripts/autobump.sh) — online/air-gapped provenance verifier, deterministic `README.md`/`ABOUT.md` inventory generator, and `brew livecheck` rewriter
+
+## Topics
+
+`homebrew` `homebrew-tap` `formal-verification` `tlaplus` `apalache` `dafny` `z3` `smt` `model-checking` `theorem-proving` `mcp` `slsa` `sigstore` `cosign` `sbom` `build-provenance`
+
+## Authors & License
+
+Maintained by Artagon & Giedrius Trumpickas. Tap scripts, rules, and formula definitions are licensed under [`MIT`](LICENSE). Packaged tools ship under their respective upstream licenses (standard SPDX licenses or custom-rider licenses installed at `$(brew --prefix <formula>)/LICENSE`); run `brew info artagon/formal/<formula>` for per-formula license details.

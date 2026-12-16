@@ -1,0 +1,19 @@
+id: formula-conflicts-same-name
+language: Ruby
+severity: error
+message: Do not declare conflicts_with for same-named formulae across taps (dafny, z3, cvc5, tlaplus, apalache).
+note: Declare conflicts_with only when a differently named formula installs overlapping binaries; users disambiguate same-named formulae with artagon/formal/<name>.
+files:
+  - Formula/*.rb
+rule:
+  any:
+    - pattern: conflicts_with "dafny"
+    - pattern: conflicts_with "dafny", $$$OPTS
+    - pattern: conflicts_with "z3"
+    - pattern: conflicts_with "z3", $$$OPTS
+    - pattern: conflicts_with "cvc5"
+    - pattern: conflicts_with "cvc5", $$$OPTS
+    - pattern: conflicts_with "tlaplus"
+    - pattern: conflicts_with "tlaplus", $$$OPTS
+    - pattern: conflicts_with "apalache"
+    - pattern: conflicts_with "apalache", $$$OPTS

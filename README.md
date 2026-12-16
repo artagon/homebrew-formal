@@ -1,0 +1,199 @@
+# Artagon Formal Verification Homebrew Tap (`artagon/formal`)
+
+[![brew test-bot](https://github.com/artagon/homebrew-formal/actions/workflows/tests.yml/badge.svg)](https://github.com/artagon/homebrew-formal/actions/workflows/tests.yml)
+[![Provenance: SLSA v1 + Sigstore](https://img.shields.io/badge/provenance-SLSA%20v1%20%2B%20Sigstore-2ea44f)](https://github.com/artagon/homebrew-formal/attestations)
+[![Platforms: macOS arm64 & Linux arm64/x86_64](https://img.shields.io/badge/platforms-arm64__tahoe%20%7C%20arm64__linux%20%7C%20x86__64__linux-0969da)](https://github.com/artagon/homebrew-formal/releases)
+<!-- BEGIN TAP_BADGES -->
+<!-- Auto-generated from Formula/*.rb and Casks/*.rb by scripts/update-tap-docs.sh (and refreshed automatically by publish.yml). Do not edit manually. -->
+[![Formulae: 0](https://img.shields.io/badge/formulae-0-8250df)](#complete-formula--cask-inventory)
+[![Casks: 0](https://img.shields.io/badge/casks-0-bf3989)](#complete-formula--cask-inventory)
+<!-- END TAP_BADGES -->
+[![License: MIT](https://img.shields.io/badge/tap%20license-MIT-57606a)](ABOUT.md#authors--license)
+
+Curated formal-verification compilers, model checkers, theorem provers, pinned SMT solvers, and toolchain-coupled TLA+ MCP servers for macOS (`arm64_tahoe`) and Linux (`arm64_linux`, `x86_64_linux`).
+
+> [!IMPORTANT]
+> **Tap Security & Non-Invasiveness Contract**
+> - **Zero live config mutation**: `brew install`, `upgrade`, and `uninstall` never modify `~/.claude*`, `~/.codex*`, `~/.gemini*`, `~/.config/*`, `~/.tlaplus/*`, or shell profiles.
+> - **Hardened local-first & telemetry-off defaults**: Builds and wrappers disable upstream execution telemetry, startup update checks, and unsolicited network calls, bind local services to `127.0.0.1` (or fail closed when wildcard binding cannot be restricted), and keep upgrades owned by `brew`.
+> - **Cryptographic provenance**: Published bottles carry ref-bound SLSA v1 attestations, signed build lineage, keyless Sigstore `cosign` v3 bundles, and SPDX 2.3 + CycloneDX 1.6 SBOMs signed exclusively by `artagon/homebrew-formal/.github/workflows/sign-bottles.yml@refs/heads/main`.
+
+[Quick Start](#quick-start) · [Domain Taxonomy](#domain-taxonomy) · [Formula Catalog](#formula-catalog-by-domain) · [Complete Inventory](#complete-formula--cask-inventory) · [Package `AGENTS.md` Guides](docs/packages/README.md) · [Provenance & Verification](#build-provenance--verification) · [Publishing & Autobump](#publishing--automatic-updates)
+
+---
+
+## Quick Start
+
+```sh
+# Add the tap once.
+brew tap artagon/formal
+
+# Install a formula with Homebrew attestation verification enabled.
+HOMEBREW_VERIFY_ATTESTATIONS=1 brew install artagon/formal/<formula>
+```
+
+Homebrew [trusts the named package](https://docs.brew.sh/Tap-Trust) when
+you install it by its fully qualified name. For a `brew info` lookup
+before installation, grant trust to an individual formula:
+
+```sh
+brew trust --formula artagon/formal/<formula>
+```
+
+Use `brew trust --tap artagon/formal` only if you want to trust all
+current and future formulae in this tap.
+
+> [!NOTE]
+> Always qualify `artagon/formal/<formula>` so Homebrew selects this tap over same-named `homebrew/core` formulae. Companion multi-harness coding-agent skill plugins live in the unified Artagon OpenAPM marketplace repository and discover `artagon/formal` binaries passively on `PATH`.
+
+---
+
+## Domain Taxonomy
+
+The tap organizes all **0** tools (**0** formulae + **0** macOS casks) into three capability layers:
+
+| Layer | Domain | Kind & Count | Primary Role |
+| :--- | :--- | :--- | :--- |
+| **1** | Native Non-JVM TLA+ Tooling | 0 formulae | Fast C11/Rust TLA+ parsers, checkers, linters, ASCII/Unicode converters, and stdio MCP servers |
+| **2** | JVM & Proof TLA+ Tooling | 0 formulae | Telemetry-hardened CalVer TLA+ tools (TLC/SANY/PlusCal), Apalache symbolic checker, and TLAPS proof tooling |
+| **3** | Dafny & Pinned SMT Solvers | 0 formulae | Keg-only frozen Z3 solver pins and `.NET 10` Dafny verification toolchains |
+
+---
+
+## Formula Catalog by Domain
+
+Formulae are published one-by-one through `.github/workflows/publish.yml` starting with the `manyan` pipeline canary. Each published formula ships with its own companion documentation update in this catalog, `ABOUT.md`, and `docs/packages/<name>/AGENTS.md`.
+
+### 1. Native Non-JVM TLA+ Tooling
+
+*(Awaiting initial canary publication.)*
+
+### 2. JVM & Proof TLA+ Tooling
+
+*(Planned.)*
+
+### 3. Dafny & Pinned SMT Solvers
+
+*(Planned.)*
+
+---
+
+## Complete Formula & Cask Inventory
+
+<!-- BEGIN TAP_INVENTORY -->
+<!-- Auto-generated from Formula/*.rb and Casks/*.rb by scripts/update-tap-docs.sh (and refreshed automatically by publish.yml). Do not edit manually. -->
+
+Total packaged tools: **0** (**0** formulae: **0** bottled, **0** source-only; **0** macOS casks).
+
+### Formulae (0)
+
+| Formula | Version | License | Bottles | Description |
+| :--- | :--- | :--- | :--- | :--- |
+<!-- END TAP_INVENTORY -->
+
+---
+
+## Build Provenance & Verification
+
+```mermaid
+flowchart LR
+  PR["PR or autobump.yml"] --> TB["tests.yml (read-only): brew test-bot + syft SBOMs"]
+  TB --> ST["publish.yml stage-bottles (read-only): verify ZIP + brew pr-pull"]
+  ST --> SG["sign-bottles.yml@refs/heads/main (OIDC): SLSA v1 + lineage v1 + cosign v3"]
+  SG --> PM["publish.yml push-main: verify-patch-policy + fast-forward + brew verify"]
+```
+
+Each GitHub Release (`<formula>-<pkg_version>`) ships the bottle tarball and **8** cryptographic provenance sidecars attested on `refs/heads/main`:
+
+| Asset Suffix | Format | Purpose |
+| :--- | :--- | :--- |
+| `.sha256` | `shasum -a 256` | Bottle SHA-256 checksum matching `Formula/<name>.rb` |
+| `.intoto.jsonl` | Sigstore bundle (JSONL) | SLSA v1 provenance binding both `--` (`Bottle::Filename#to_s`) and `-` (`Bottle::Filename#url_encode`) filenames |
+| `.lineage.intoto.jsonl` | Sigstore bundle (JSONL) | Signed `bottle-lineage/v1` predicate binding builder run and SBOM SHA-256 digests |
+| `.sigstore.json` | Sigstore v0.3 bundle | Keyless `cosign` v3 blob signature (`Fulcio` + `Rekor`) |
+| `.spdx.json` | SPDX 2.3 JSON | Bottle archive SBOM generated by Anchore `syft` |
+| `.spdx.sigstore.json` | Sigstore v0.3 DSSE bundle | Keyless `cosign` v3 SPDX attestation embedding `.spdx.json` |
+| `.cdx.json` | CycloneDX 1.6 JSON | Bottle archive SBOM in CycloneDX format |
+| `.provenance.json` | JSON | Human-readable summary of builder run, commit SHAs, and asset digests |
+
+### 1. Native Homebrew verification
+
+Requires `gh` authenticated to `github.com` or `HOMEBREW_GITHUB_API_TOKEN`:
+
+```sh
+HOMEBREW_VERIFY_ATTESTATIONS=1 brew install artagon/formal/<formula>
+brew verify --bottle-tag=arm64_tahoe artagon/formal/<formula>
+brew verify --bottle-tag=x86_64_linux artagon/formal/<formula>
+brew verify --bottle-tag=arm64_linux artagon/formal/<formula>
+```
+
+### 2. Multi-layer & air-gapped offline verification (`scripts/verify-provenance.sh`)
+
+[`scripts/verify-provenance.sh`](scripts/verify-provenance.sh) enforces the exact signer SAN (`https://github.com/artagon/homebrew-formal/.github/workflows/sign-bottles.yml@refs/heads/main`), `--source-ref refs/heads/main`, `--deny-self-hosted-runners`, atomic `--` + `-` dual-subject binding, signed `bottle-lineage/v1` SBOM digests, and Sigstore `cosign` v3 bundles:
+
+```sh
+# Online check for one formula or all bottled formulae across all bottle tags:
+./scripts/verify-provenance.sh --all-tags <formula>
+./scripts/verify-provenance.sh --all --all-tags --require-cosign --homebrew
+
+# Download the bottle and verify the signed files attached to the release.
+./scripts/verify-provenance.sh --save-bundles ./bundles --require-cosign <formula>
+
+# Verify offline with a separately verified trusted root outside the bundle directory.
+./scripts/verify-provenance.sh --offline \
+  --bundle-dir ./bundles \
+  --trusted-root /path/to/verified/trusted_root.jsonl \
+  --trusted-root-sha256 <64-hex> \
+  --require-cosign \
+  --all-tags \
+  --json \
+  <formula>
+```
+
+### 3. Direct CLI verification (`gh` and `cosign`)
+
+```sh
+filename="$(./scripts/verify-provenance.sh --parse-only --json <formula> | jq -er '.results[0].release_filename')"
+bottle="./bundles/${filename}"
+gh attestation verify "${bottle}" \
+  --bundle "${bottle}.intoto.jsonl" \
+  --repo artagon/homebrew-formal \
+  --cert-identity "https://github.com/artagon/homebrew-formal/.github/workflows/sign-bottles.yml@refs/heads/main" \
+  --source-ref "refs/heads/main" \
+  --deny-self-hosted-runners
+
+cosign verify-blob \
+  --bundle "${bottle}.sigstore.json" \
+  --certificate-identity "https://github.com/artagon/homebrew-formal/.github/workflows/sign-bottles.yml@refs/heads/main" \
+  --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+  "${bottle}"
+```
+
+### Published bottle versions, certificates, and provenance proofs
+
+<details>
+<summary><strong>Expand published bottle SHA-256 digests, SLSA/Sigstore certificates, and signed SBOM links</strong></summary>
+
+<!-- BEGIN BOTTLE_PROVENANCE_TABLE -->
+<!-- Auto-generated from Formula/*.rb by scripts/update-readme-bottles.sh (and refreshed automatically by publish.yml). Do not edit manually. -->
+
+All published bottles are attested on `refs/heads/main` and indexed in the [GitHub Attestations transparency log](https://github.com/artagon/homebrew-formal/attestations).
+
+| Formula | Platform & Version | Bottle & SHA-256 | Provenance Certificates & Proofs | Signed SBOMs |
+| :--- | :--- | :--- | :--- | :--- |
+<!-- END BOTTLE_PROVENANCE_TABLE -->
+
+</details>
+
+---
+
+## Publishing & Automatic Updates
+
+- **Publishing bottles (`publish.yml`)**: Pull requests and `autobump.yml` dispatches run [`tests.yml`](.github/workflows/tests.yml) on Linux only (`ubuntu-24.04` and `ubuntu-24.04-arm`, gated on `lint`) by default. Before publishing, opt into `macos-26` (`arm64_tahoe`) bottles once on the reviewed commit via the `build-macos-bottles` PR label or `gh workflow run tests.yml --ref <branch> -f include_macos=true`, then publish from `main` (do **not** merge formula pull requests directly):
+  ```sh
+  gh workflow run publish.yml -f pull_request=<number> \
+    -f head_sha="$(gh pr view <number> --json headRefOid --jq .headRefOid)"
+  ```
+- **Companion documentation PRs**: Keep formula PRs `Formula/*.rb`-only for `publish.yml`'s `check_protected_paths` and atomic bottle publishing, and land companion non-formula updates (`README.md`, `ABOUT.md`, `docs/packages/README.md`, `docs/packages/<name>/AGENTS.md`, `tests/formulae/<name>.bats`) right alongside each published formula so `tests/tap_docs.bats` stays green on `main`.
+- **Daily version checks (`autobump.yml`)**: Runs [`scripts/autobump.sh`](scripts/autobump.sh) daily using `brew livecheck --formula --json --quiet --newer-only` and opens one pull request per outdated formula.
+- **Provenance backfill (`attest.yml`)**: Refreshes cryptographic sidecars and attestations for already-published bottles on `main` without rebuilding or overwriting release tarballs.

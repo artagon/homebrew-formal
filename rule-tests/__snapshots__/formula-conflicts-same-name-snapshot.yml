@@ -1,0 +1,32 @@
+id: formula-conflicts-same-name
+snapshots:
+  "class Apalache < Formula\n  conflicts_with \"apalache\"\nend\n":
+    labels:
+    - source: conflicts_with "apalache"
+      style: primary
+      start: 27
+      end: 52
+  "class Cvc5 < Formula\n  conflicts_with \"cvc5\", because: \"same name in core\"\nend\n":
+    labels:
+    - source: "conflicts_with \"cvc5\", because: \"same name in core\""
+      style: primary
+      start: 23
+      end: 74
+  "class Dafny < Formula\n  conflicts_with \"dafny\", because: \"same name in core\"\nend\n":
+    labels:
+    - source: "conflicts_with \"dafny\", because: \"same name in core\""
+      style: primary
+      start: 24
+      end: 76
+  "class Tlaplus < Formula\n  conflicts_with \"tlaplus\", because: \"same name in core\"\nend\n":
+    labels:
+    - source: "conflicts_with \"tlaplus\", because: \"same name in core\""
+      style: primary
+      start: 26
+      end: 80
+  "class Z3 < Formula\n  conflicts_with \"z3\"\nend\n":
+    labels:
+    - source: conflicts_with "z3"
+      style: primary
+      start: 21
+      end: 40

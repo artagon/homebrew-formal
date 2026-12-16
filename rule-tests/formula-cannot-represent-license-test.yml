@@ -1,0 +1,74 @@
+id: formula-cannot-represent-license
+valid:
+  - |
+    class FormalTool < Formula
+      license :cannot_represent
+
+      def install
+        bin.install "formal-tool"
+        prefix.install "LICENSE"
+      end
+    end
+  - |
+    class ProverWithNotice < Formula
+      license :cannot_represent
+
+      def install
+        bin.install "prover"
+        prefix.install "README.md", "LICENSE"
+      end
+    end
+  - |
+    class Manyan < Formula
+      license "MIT"
+
+      def install
+        bin.install "manyan"
+      end
+    end
+invalid:
+  - |
+    class CustomTool < Formula
+      license :cannot_represent
+
+      def install
+        bin.install "custom-tool"
+      end
+    end
+  - |
+    class AnotherTool < Formula
+      license :cannot_represent
+
+      def install
+        prefix.install "README.md"
+      end
+    end
+  - |
+    class DocOnlyLicense < Formula
+      license :cannot_represent
+
+      def caveats
+        "See LICENSE upstream"
+      end
+    end
+  - |
+    class TestBlockOnlyLicense < Formula
+      license :cannot_represent
+
+      def install
+        bin.install "tool"
+      end
+
+      test do
+        prefix.install "LICENSE"
+      end
+    end
+  - |
+    class RenamedReadmeLicense < Formula
+      license :cannot_represent
+
+      def install
+        bin.install "tool"
+        prefix.install "README.md" => "LICENSE"
+      end
+    end

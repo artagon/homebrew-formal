@@ -1,0 +1,43 @@
+id: formula-conflicts-same-name
+valid:
+  - |
+    class TlaplusTlx < Formula
+      conflicts_with "tlx", because: "both install `tlx` binaries"
+    end
+  - |
+    class Dafny < Formula
+      desc "Verification-aware programming language"
+    end
+  - |
+    class Z3 < Formula
+      desc "High-performance theorem prover"
+    end
+  - |
+    class Apalache < Formula
+      desc "Symbolic model checker for TLA+"
+    end
+  - |
+    class Tlaplus < Formula
+      desc "TLA+ command-line tools and TLC model checker"
+    end
+invalid:
+  - |
+    class Dafny < Formula
+      conflicts_with "dafny", because: "same name in core"
+    end
+  - |
+    class Z3 < Formula
+      conflicts_with "z3"
+    end
+  - |
+    class Cvc5 < Formula
+      conflicts_with "cvc5", because: "same name in core"
+    end
+  - |
+    class Tlaplus < Formula
+      conflicts_with "tlaplus", because: "same name in core"
+    end
+  - |
+    class Apalache < Formula
+      conflicts_with "apalache"
+    end
