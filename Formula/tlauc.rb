@@ -37,20 +37,24 @@ class Tlauc < Formula
 
   test do
     ENV["HOME"] = testpath.to_s
+    src = testpath/"Roundtrip.tla"
+    uni = testpath/"Roundtrip.unicode.tla"
+    rt = testpath/"Roundtrip.ascii.tla"
     spec = <<~TLA
       ---- MODULE Roundtrip ----
       EXTENDS Naturals
       Prop == \\A x \\in Nat : x >= 0 /\\ x = x
       ====
     TLA
-    unicode = pipe_output("#{bin}/tlauc --unicode", spec)
+    src.write(spec)
+
+    system bin/"tlauc", src, "-o", uni
+    unicode = uni.read
     assert_match "∀", unicode
     assert_match "∈", unicode
     assert_match "∧", unicode
 
-    ascii = pipe_output("#{bin}/tlauc --ascii", unicode)
-    assert_match '\\A', ascii
-    assert_match '\\in', ascii
-    assert_match "/\\", ascii
+    system bin/"tlauc", "--ascii", uni, "-o", rt
+    assert_equal spec, rt.read
   end
 end
