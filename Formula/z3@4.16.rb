@@ -9,6 +9,13 @@ class Z3AT416 < Formula
     skip "Pinned to Dafny DefaultZ3Version 4.16.0; bump in lockstep with dafny"
   end
 
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/z3@4.16-4.16.0"
+    sha256 cellar: :any, arm64_tahoe:  "90014ab9b2602d61d174dfba42e4a6671313b44aff3dfa87a96190bcc6281695"
+    sha256 cellar: :any, arm64_linux:  "e8ed8ea195e5045668a66af1de20da8872b971bbdd909547d2b1c83fe49c0080"
+    sha256 cellar: :any, x86_64_linux: "0b168cb975bc31b2884be181615bed01a08ace9f02fd44c57d65e8214826847d"
+  end
+
   keg_only :versioned_formula
 
   depends_on "cmake" => :build
