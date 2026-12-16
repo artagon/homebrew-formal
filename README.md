@@ -50,13 +50,13 @@ current and future formulae in this tap.
 
 ## Domain Taxonomy
 
-The tap organizes all **1** tool (**1** formula + **0** macOS casks) into three capability layers:
+The tap organizes all **2** tools (**2** formulae + **0** macOS casks) into three capability layers:
 
 | Layer | Domain | Kind & Count | Primary Role |
 | :--- | :--- | :--- | :--- |
 | **1** | Native Non-JVM TLA+ Tooling | 1 formula | Fast C11/Rust TLA+ parsers, checkers, linters, ASCII/Unicode converters, and stdio MCP servers |
 | **2** | JVM & Proof TLA+ Tooling | 0 formulae | Telemetry-hardened CalVer TLA+ tools (TLC/SANY/PlusCal), Apalache symbolic checker, and TLAPS proof tooling |
-| **3** | Dafny & Pinned SMT Solvers | 0 formulae | Keg-only frozen Z3 solver pins and `.NET 10` Dafny verification toolchains |
+| **3** | Dafny & Pinned SMT Solvers | 1 formula | Keg-only frozen Z3 solver pins and `.NET 10` Dafny verification toolchains |
 
 ---
 
@@ -76,7 +76,9 @@ Formulae are published one-by-one through `.github/workflows/publish.yml` starti
 
 ### 3. Dafny & Pinned SMT Solvers
 
-*(Planned.)*
+| Formula | Upstream & License | Binaries & Assets | Tap Build & Runtime Hardening |
+| :--- | :--- | :--- | :--- |
+| [`z3@4.16`](Formula/z3@4.16.rb) | [Z3Prover/z3](https://github.com/Z3Prover/z3) (`MIT`) | `z3` (keg-only under `opt_bin`), `libz3`, C/C++ headers | Keg-only versioned pin frozen to `4.16.x` for Dafny `DefaultZ3Version`; avoids shadowing `homebrew/core` `z3`; offline CMake build; zero network, zero telemetry, zero dotfile writes; see [agent guide](docs/packages/z3@4.16/AGENTS.md) |
 
 ---
 
