@@ -237,7 +237,9 @@ EOF
 
   local docs_out=""
   docs_out="$(TAP_DOCS_REPO_ROOT="${repo}" "${shell_bin}" "${TAP_DOCS_UPDATE_SCRIPT}" --stdout)"
+  # shellcheck disable=SC2016
   grep -Fq '| [`z3@4.16`](Formula/z3@4.16.rb) | `4.16.0` |' <<<"${docs_out}"
+  # shellcheck disable=SC2016
   grep -Fq '| [`tla-rs`](Formula/tla-rs.rb) | `0.24.12` |' <<<"${docs_out}"
 }
 
