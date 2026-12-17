@@ -50,14 +50,14 @@ current and future formulae in this tap.
 
 ## Domain Taxonomy
 
-The tap organizes all **12** tools (**12** formulae + **0** macOS casks) into four capability layers:
+The tap organizes all **13** tools (**13** formulae + **0** macOS casks) into four capability layers:
 
 | Layer | Domain | Kind & Count | Primary Role |
 | :--- | :--- | :--- | :--- |
 | **1** | Native Non-JVM TLA+ Tooling | 4 formulae | Fast C11/Rust TLA+ parsers, checkers, linters, ASCII/Unicode converters, and stdio MCP servers |
 | **2** | JVM & Proof TLA+ Tooling | 4 formulae | Telemetry-hardened CalVer TLA+ tools (TLC/SANY/PlusCal), Apalache symbolic checker, and TLAPS proof tooling |
 | **3** | Dafny & Pinned SMT Solvers | 2 formulae | Keg-only frozen Z3 solver pins and `.NET 10` Dafny verification toolchains |
-| **4** | Tree-sitter Grammars for Formal Languages | 2 formulae | Shared C11 Tree-sitter libraries and queries for TLA+, TLC `.cfg`, Quint, Lean 4, and Dafny with `ast-grep` `customLanguages` integration |
+| **4** | Tree-sitter Grammars for Formal Languages | 3 formulae | Shared C11 Tree-sitter libraries and queries for TLA+, TLC `.cfg`, Quint, Lean 4, and Dafny with `ast-grep` `customLanguages` integration |
 
 ---
 
@@ -94,6 +94,7 @@ Formulae are published one-by-one through `.github/workflows/publish.yml` starti
 
 | Formula | Upstream & License | Binaries & Assets | Tap Build & Runtime Hardening |
 | :--- | :--- | :--- | :--- |
+| [`tree-sitter-quint`](Formula/tree-sitter-quint.rb) | [LegacyCodeHQ/tree-sitter-quint](https://github.com/LegacyCodeHQ/tree-sitter-quint) (`Apache-2.0`) | `lib/libtree-sitter-quint.{dylib,so}`, `pkgshare/{src,grammar.js,queries,tree-sitter.json}` | Compiles ABI 15 Quint Tree-sitter C11 shared library ready for `ast-grep --custom-languages allow` (`languageSymbol: tree_sitter_quint`, extensions `[qnt, quint]`, `expandoChar: _`); zero network, zero dotfile writes; see [agent guide](docs/packages/tree-sitter-quint/AGENTS.md) |
 | [`tree-sitter-tlaplus`](Formula/tree-sitter-tlaplus.rb) | [tlaplus-community/tree-sitter-tlaplus](https://github.com/tlaplus-community/tree-sitter-tlaplus) (`MIT`) | `lib/libtree-sitter-tlaplus.{dylib,so}`, `pkgshare/{grammar.js,queries,src,tree-sitter.json}` | Applies 3 upstream post-1.5.0 commits (`tree-sitter.json` + two `scanner.c` UB fixes); compiles C11 shared library ready for `ast-grep --custom-languages allow` (`languageSymbol: tree_sitter_tlaplus`, `expandoChar: _`); zero network, zero dotfile writes; see [agent guide](docs/packages/tree-sitter-tlaplus/AGENTS.md) |
 | [`tree-sitter-tlaplus-cfg`](Formula/tree-sitter-tlaplus-cfg.rb) | [Akanoa/tree-sitter-tlaplus-cfg](https://github.com/Akanoa/tree-sitter-tlaplus-cfg) (`BSD-3-Clause`) | `lib/libtree-sitter-tlaplus-cfg.{dylib,so}`, `pkgshare/{src,grammar.js,queries,tree-sitter.json}` | Pinned to verified upstream commit `afc588ce` (`0.1.0-20260215`); compiles C11 shared library for TLC `.cfg` files ready for `ast-grep --custom-languages allow` (`languageSymbol: tree_sitter_tlaplus_cfg`, scope `.cfg` with rule `files:` filters in polyglot repos); zero network, zero dotfile writes; see [agent guide](docs/packages/tree-sitter-tlaplus-cfg/AGENTS.md) |
 
