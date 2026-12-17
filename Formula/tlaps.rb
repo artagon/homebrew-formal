@@ -55,7 +55,7 @@ class Tlaps < Formula
     # - Linux: ELF binaries linking libgmp/libz need HOMEBREW_PREFIX/lib in RUNPATH.
     if OS.mac?
       poly_dir = libexec/"lib/tlapm/backends/Isabelle-install/poly"
-      gmp_dylib = (Formula["gmp"].opt_lib/"libgmp.10.dylib").to_s
+      gmp_dylib = (formula_opt_lib("gmp")/"libgmp.10.dylib").to_s
       rm(poly_dir/"libgmp.10.dylib") if (poly_dir/"libgmp.10.dylib").exist?
       if (poly_dir/"poly").exist?
         (poly_dir/"poly").ensure_writable do
