@@ -21,5 +21,6 @@ Verify bottles with `HOMEBREW_VERIFY_ATTESTATIONS=1` or
 | `dafny` | Formula | 3 (Dafny & Pinned SMT Solvers) | [`docs/packages/dafny/AGENTS.md`](dafny/AGENTS.md) |
 | `z3@4.16` | Formula | 3 (Dafny & Pinned SMT Solvers) | [`docs/packages/z3@4.16/AGENTS.md`](z3@4.16/AGENTS.md) |
 | `tree-sitter-tlaplus` | Formula | 4 (Tree-sitter Grammars) | [`docs/packages/tree-sitter-tlaplus/AGENTS.md`](tree-sitter-tlaplus/AGENTS.md) |
+| `tree-sitter-tlaplus-cfg` | Formula | 4 (Tree-sitter Grammars) | [`docs/packages/tree-sitter-tlaplus-cfg/AGENTS.md`](tree-sitter-tlaplus-cfg/AGENTS.md) |
 
 For tap-wide hardening, bottle provenance, and maintenance invariants, see [`docs/agent-context.md`](../agent-context.md).
