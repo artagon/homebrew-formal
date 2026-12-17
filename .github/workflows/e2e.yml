@@ -1,0 +1,107 @@
+# Cross-platform end-to-end verification matrix across all published
+# `artagon/formal` formulae on macOS (arm64_tahoe) and Linux (x86_64_linux,
+# arm64_linux).
+#
+# Verifies:
+# - Online and air-gapped cryptographic provenance (SLSA v1, bottle-lineage/v1,
+#   Sigstore cosign v3 blob + SPDX DSSE, SBOMs, and `brew verify`) with zero
+#   skipped cosign checks.
+# - Fresh attested bottle installation (`HOMEBREW_VERIFY_ATTESTATIONS=1 --force-bottle`).
+# - Runtime smoke checks, JEP 418 DNS-spy verification (0 lookups), hostile Z3
+#   isolation, fail-closed guards, stdio MCP JSON-RPC calls, and all 5
+#   Tree-sitter formal grammars under `ast-grep --custom-languages allow`.
+# - Zero live dotfile or agent-config mutations in an isolated HOME.
+name: E2E verification matrix
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    # Weekly Monday 06:30 UTC drift and provenance verification.
+    - cron: "30 6 * * 1"
+
+permissions: {}
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+jobs:
+  e2e:
+    name: E2E (${{ matrix.os }}, ${{ matrix.bottle_tag }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            bottle_tag: x86_64_linux
+            verify_all_tags: "true"
+          - os: ubuntu-24.04-arm
+            bottle_tag: arm64_linux
+            verify_all_tags: "false"
+          - os: macos-26
+            bottle_tag: arm64_tahoe
+            verify_all_tags: "false"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    permissions:
+      attestations: read # verify SLSA v1 and bottle-lineage/v1 attestations via gh and brew
+      contents: read # check out tap and download published GitHub Release bottles
+    steps:
+      - name: Check out tap
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@d482da0e602890d3160aade42e72c8556103bf04 # 2026.10.26.1
+        with:
+          stable: true
+
+      - name: Install Sigstore cosign
+        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+        with:
+          cosign-release: v3.1.4
+
+      - name: Trust artagon/formal tap
+        run: brew trust --tap artagon/formal
+
+      - name: Install E2E verification prerequisites
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          pkgs=(ast-grep tree-sitter-cli)
+          command -v jq >/dev/null 2>&1 || pkgs+=(jq)
+          command -v gh >/dev/null 2>&1 || pkgs+=(gh)
+          brew install "${pkgs[@]}"
+
+      - name: Verify cryptographic provenance with zero skipped cosign checks
+        env:
+          BOTTLE_TAG: ${{ matrix.bottle_tag }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERIFY_ALL_TAGS: ${{ matrix.verify_all_tags }}
+        run: ./tests/e2e/run-provenance.sh
+
+      - name: Install all published bottles with Homebrew attestation verification
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_VERIFY_ATTESTATIONS: "1"
+        run: |
+          formulae=()
+          for rb in Formula/*.rb
+          do
+            name="$(basename "${rb}" .rb)"
+            formulae+=("artagon/formal/${name}")
+          done
+          brew install --force-bottle "${formulae[@]}"
+
+      - name: Run formal tool, DNS-spy, ast-grep, and zero-dotfile-mutation E2E suite
+        env:
+          E2E_BOTTLE_TAG: ${{ matrix.bottle_tag }}
+        run: ./tests/e2e/run-e2e.sh
