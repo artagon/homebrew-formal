@@ -25,7 +25,7 @@ Live formula definitions, upstream versions, SHA-256 checksums, and bottle prove
 <!-- BEGIN ABOUT_INVENTORY -->
 <!-- Auto-generated from Formula/*.rb and Casks/*.rb by scripts/update-tap-docs.sh (and refreshed automatically by publish.yml). Do not edit manually. -->
 
-This tap currently packages **13** tools: **13** formulae (**13** bottled, **0** source-only) and **0** macOS casks.
+This tap currently packages **14** tools: **14** formulae (**14** bottled, **0** source-only) and **0** macOS casks.
 
 | Tool | Kind | Version | License | Bottles | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -38,6 +38,7 @@ This tap currently packages **13** tools: **13** formulae (**13** bottled, **0**
 | [`tlapm-mcp`](Formula/tlapm-mcp.rb) | Formula | `0.0.2` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [marco6/tlapm-mcp](https://github.com/marco6/tlapm-mcp) — Local stdio MCP server for TLAPS TLA+ proof checking and strict proving |
 | [`tlaps`](Formula/tlaps.rb) | Formula | `1.6.0-pre.20261216` | `BSD-2-Clause AND MIT AND BSD-3-Clause AND LGPL-2.1-or-later` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [proofs.tlapl.us](https://proofs.tlapl.us/) — TLA+ Proof System (tlapm, tlapm_lsp, translate) with bundled backends |
 | [`tlauc`](Formula/tlauc.rb) | Formula | `1.1.0` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [tlaplus-community/tlauc](https://github.com/tlaplus-community/tlauc) — Convert TLA+ specifications between ASCII and Unicode mathematical notation |
+| [`tree-sitter-lean`](Formula/tree-sitter-lean.rb) | Formula | `0.2.0-20261201` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [Julian/tree-sitter-lean](https://github.com/Julian/tree-sitter-lean) — Tree-sitter ABI 15 grammar for the Lean 4 theorem prover |
 | [`tree-sitter-quint`](Formula/tree-sitter-quint.rb) | Formula | `0.34.0` | `Apache-2.0` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [LegacyCodeHQ/tree-sitter-quint](https://github.com/LegacyCodeHQ/tree-sitter-quint) — Tree-sitter ABI 15 grammar for the Quint specification language |
 | [`tree-sitter-tlaplus-cfg`](Formula/tree-sitter-tlaplus-cfg.rb) | Formula | `0.1.0-20260215` | `BSD-3-Clause` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [Akanoa/tree-sitter-tlaplus-cfg](https://github.com/Akanoa/tree-sitter-tlaplus-cfg) — Tree-sitter grammar for TLA+ TLC configuration (.cfg) files |
 | [`tree-sitter-tlaplus`](Formula/tree-sitter-tlaplus.rb) | Formula | `1.5.0` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [tlaplus-community/tree-sitter-tlaplus](https://github.com/tlaplus-community/tree-sitter-tlaplus) — Tree-sitter grammar for TLA+ and PlusCal with scanner UB fixes |
