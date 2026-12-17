@@ -36,11 +36,29 @@ fail()
 }
 
 BREW_PREFIX="$(brew --prefix)"
+OPENJDK_PREFIX="$(brew --prefix openjdk)"
+APALACHE_PREFIX="$(brew --prefix artagon/formal/apalache)"
+TLAPS_PREFIX="$(brew --prefix artagon/formal/tlaps)"
+Z3_PREFIX="$(brew --prefix artagon/formal/z3@4.16)"
+
+if [[ "$(uname -s)" == "Darwin" ]]
+then
+  SHLIB_EXT=".dylib"
+else
+  SHLIB_EXT=".so"
+fi
+
+TS_TLAPLUS_LIB="$(brew --prefix artagon/formal/tree-sitter-tlaplus)/lib/libtree-sitter-tlaplus${SHLIB_EXT}"
+TS_CFG_LIB="$(brew --prefix artagon/formal/tree-sitter-tlaplus-cfg)/lib/libtree-sitter-tlaplus-cfg${SHLIB_EXT}"
+TS_QUINT_LIB="$(brew --prefix artagon/formal/tree-sitter-quint)/lib/libtree-sitter-quint${SHLIB_EXT}"
+TS_LEAN_LIB="$(brew --prefix artagon/formal/tree-sitter-lean)/lib/libtree-sitter-lean${SHLIB_EXT}"
+TS_DAFNY_LIB="$(brew --prefix artagon/formal/tree-sitter-dafny)/lib/libtree-sitter-dafny${SHLIB_EXT}"
+
 E2E_HOME="${work_dir}/home"
 E2E_XDG="${work_dir}/xdg"
 mkdir -p "${E2E_HOME}" "${E2E_XDG}"
 
-# Isolate HOME and XDG for every formal tool execution (preserve brew prefix).
+# Isolate HOME and XDG for every formal tool execution (all brew paths resolved above).
 export HOME="${E2E_HOME}"
 export XDG_CONFIG_HOME="${E2E_XDG}/config"
 export XDG_CACHE_HOME="${E2E_XDG}/cache"
@@ -63,7 +81,6 @@ resolve_java_home()
   fail "Unable to locate javac under openjdk prefix: ${openjdk_prefix}"
 }
 
-OPENJDK_PREFIX="$(brew --prefix openjdk)"
 JAVA_HOME_BIN="$(
   set -e
   resolve_java_home "${OPENJDK_PREFIX}"
@@ -297,7 +314,6 @@ apa_rc=0
 [[ "${apa_rc}" -eq 2 ]] || fail "apalache-mc server expected exit 2, got ${apa_rc}"
 grep -Fq "APALACHE_ALLOW_WILDCARD_BIND=1" "${L2_DIR}/apa-server.out" || fail "apalache-mc server missing refusal message"
 
-APALACHE_PREFIX="$(brew --prefix artagon/formal/apalache)"
 apa_out="$("${JAVA_HOME_BIN}/bin/java" --enable-native-access=ALL-UNNAMED \
   -cp "${SPY_CLASSES}:${APALACHE_PREFIX}/libexec/lib/apalache.jar" \
   at.forsyte.apalache.tla.Tool check \
@@ -321,7 +337,6 @@ sany_rc=0
 "${BREW_PREFIX}/bin/tlapm" --parser SANY "${L2_DIR}/bad name.tla" >"${L2_DIR}/sany-bad.out" 2>&1 || sany_rc=$?
 [[ "${sany_rc}" -eq 2 ]] || fail "tlapm --parser SANY unsafe path expected exit 2, got ${sany_rc}"
 
-TLAPS_PREFIX="$(brew --prefix artagon/formal/tlaps)"
 TLAPS_SANY_JAR="${TLAPS_PREFIX}/libexec/lib/tlapm/backends/bin/tla2tools.jar"
 cat >"${L2_DIR}/EscProbe.java" <<'JAVA'
 public final class EscProbe {
@@ -393,7 +408,6 @@ L3_DIR="${work_dir}/layer3"
 mkdir -p "${L3_DIR}/hostile-bin"
 
 # 9. z3@4.16 (keg-only)
-Z3_PREFIX="$(brew --prefix artagon/formal/z3@4.16)"
 z3_ver="$("${Z3_PREFIX}/bin/z3" --version)"
 grep -Fq "4.16.0" <<<"${z3_ver}" || fail "z3@4.16 unexpected version: ${z3_ver}"
 printf '  [OK] z3@4.16 (%s)\n' "${z3_ver}"
@@ -442,19 +456,6 @@ printf '  [OK] dafny (verify + audit + hostile z3 isolation + fail-closed pin)\n
 printf '==> Layer 4: Tree-sitter Formal Grammars & ast-grep Integration\n'
 L4_DIR="${work_dir}/layer4"
 mkdir -p "${L4_DIR}/clean" "${L4_DIR}/anticheat" "${L4_DIR}/rules"
-
-if [[ "$(uname -s)" == "Darwin" ]]
-then
-  SHLIB_EXT=".dylib"
-else
-  SHLIB_EXT=".so"
-fi
-
-TS_TLAPLUS_LIB="$(brew --prefix artagon/formal/tree-sitter-tlaplus)/lib/libtree-sitter-tlaplus${SHLIB_EXT}"
-TS_CFG_LIB="$(brew --prefix artagon/formal/tree-sitter-tlaplus-cfg)/lib/libtree-sitter-tlaplus-cfg${SHLIB_EXT}"
-TS_QUINT_LIB="$(brew --prefix artagon/formal/tree-sitter-quint)/lib/libtree-sitter-quint${SHLIB_EXT}"
-TS_LEAN_LIB="$(brew --prefix artagon/formal/tree-sitter-lean)/lib/libtree-sitter-lean${SHLIB_EXT}"
-TS_DAFNY_LIB="$(brew --prefix artagon/formal/tree-sitter-dafny)/lib/libtree-sitter-dafny${SHLIB_EXT}"
 
 for lib_path in "${TS_TLAPLUS_LIB}" "${TS_CFG_LIB}" "${TS_QUINT_LIB}" "${TS_LEAN_LIB}" "${TS_DAFNY_LIB}"
 do
