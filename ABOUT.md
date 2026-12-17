@@ -24,7 +24,7 @@ Live formula definitions, upstream versions, SHA-256 checksums, and bottle prove
 <!-- BEGIN ABOUT_INVENTORY -->
 <!-- Auto-generated from Formula/*.rb and Casks/*.rb by scripts/update-tap-docs.sh (and refreshed automatically by publish.yml). Do not edit manually. -->
 
-This tap currently packages **8** tools: **8** formulae (**8** bottled, **0** source-only) and **0** macOS casks.
+This tap currently packages **9** tools: **9** formulae (**9** bottled, **0** source-only) and **0** macOS casks.
 
 | Tool | Kind | Version | License | Bottles | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -33,6 +33,7 @@ This tap currently packages **8** tools: **8** formulae (**8** bottled, **0** so
 | [`tla-rs`](Formula/tla-rs.rb) | Formula | `0.24.12` | `MIT OR Apache-2.0` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [fabracht/tla-rs](https://github.com/fabracht/tla-rs) — Native Rust TLA+ model checker, interactive TUI, and stdio MCP server |
 | [`tlaplus-tlx`](Formula/tlaplus-tlx.rb) | Formula | `0.3.1` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [tlaplus-x/tlx](https://github.com/tlaplus-x/tlx) — Compiled Rust TLA+ model checker with Cranelift JIT and certified reductions |
 | [`tlaplus`](Formula/tlaplus.rb) | Formula | `2026.12.16.022133` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [lamport.azurewebsites.net/tla/tla.html](https://lamport.azurewebsites.net/tla/tla.html) — TLA+ tools (TLC, SANY, PlusCal, TLATeX, REPL, formatter) with CommunityModules |
+| [`tlapm-mcp`](Formula/tlapm-mcp.rb) | Formula | `0.0.2` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [marco6/tlapm-mcp](https://github.com/marco6/tlapm-mcp) — Local stdio MCP server for TLAPS TLA+ proof checking and strict proving |
 | [`tlaps`](Formula/tlaps.rb) | Formula | `1.6.0-pre.20261216` | `BSD-2-Clause AND MIT AND BSD-3-Clause AND LGPL-2.1-or-later` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [proofs.tlapl.us](https://proofs.tlapl.us/) — TLA+ Proof System (tlapm, tlapm_lsp, translate) with bundled backends |
 | [`tlauc`](Formula/tlauc.rb) | Formula | `1.1.0` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [tlaplus-community/tlauc](https://github.com/tlaplus-community/tlauc) — Convert TLA+ specifications between ASCII and Unicode mathematical notation |
 | [`z3@4.16`](Formula/z3@4.16.rb) | Formula | `4.16.0` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [Z3Prover/z3](https://github.com/Z3Prover/z3) — High-performance SMT solver frozen at 4.16.0 for Dafny DefaultZ3Version |
