@@ -24,7 +24,7 @@ Live formula definitions, upstream versions, SHA-256 checksums, and bottle prove
 <!-- BEGIN ABOUT_INVENTORY -->
 <!-- Auto-generated from Formula/*.rb and Casks/*.rb by scripts/update-tap-docs.sh (and refreshed automatically by publish.yml). Do not edit manually. -->
 
-This tap currently packages **10** tools: **10** formulae (**10** bottled, **0** source-only) and **0** macOS casks.
+This tap currently packages **11** tools: **11** formulae (**11** bottled, **0** source-only) and **0** macOS casks.
 
 | Tool | Kind | Version | License | Bottles | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -37,6 +37,7 @@ This tap currently packages **10** tools: **10** formulae (**10** bottled, **0**
 | [`tlapm-mcp`](Formula/tlapm-mcp.rb) | Formula | `0.0.2` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [marco6/tlapm-mcp](https://github.com/marco6/tlapm-mcp) — Local stdio MCP server for TLAPS TLA+ proof checking and strict proving |
 | [`tlaps`](Formula/tlaps.rb) | Formula | `1.6.0-pre.20261216` | `BSD-2-Clause AND MIT AND BSD-3-Clause AND LGPL-2.1-or-later` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [proofs.tlapl.us](https://proofs.tlapl.us/) — TLA+ Proof System (tlapm, tlapm_lsp, translate) with bundled backends |
 | [`tlauc`](Formula/tlauc.rb) | Formula | `1.1.0` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [tlaplus-community/tlauc](https://github.com/tlaplus-community/tlauc) — Convert TLA+ specifications between ASCII and Unicode mathematical notation |
+| [`tree-sitter-tlaplus`](Formula/tree-sitter-tlaplus.rb) | Formula | `1.5.0` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [tlaplus-community/tree-sitter-tlaplus](https://github.com/tlaplus-community/tree-sitter-tlaplus) — Tree-sitter grammar for TLA+ and PlusCal with scanner UB fixes |
 | [`z3@4.16`](Formula/z3@4.16.rb) | Formula | `4.16.0` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [Z3Prover/z3](https://github.com/Z3Prover/z3) — High-performance SMT solver frozen at 4.16.0 for Dafny DefaultZ3Version |
 <!-- END ABOUT_INVENTORY -->
 
