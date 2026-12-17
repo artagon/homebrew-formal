@@ -10,6 +10,13 @@ class Apalache < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/apalache-0.63.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "4d7253657d103f3dfb5812712a9ff1ec911fb5c52014609dc116c49896b57e53"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "c963ce4b4d657479459420a3fce64a8ba417a05cd3aab138ac08aec1fec8eea2"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "cf62b49ed054238af4ee8c98c8c2164db2e75826e9de0a6b13d85d5fd2131907"
+  end
+
   depends_on "openjdk"
 
   resource "execution-statistics-collector" do
