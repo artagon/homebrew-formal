@@ -50,12 +50,12 @@ current and future formulae in this tap.
 
 ## Domain Taxonomy
 
-The tap organizes all **8** tools (**8** formulae + **0** macOS casks) into three capability layers:
+The tap organizes all **9** tools (**9** formulae + **0** macOS casks) into three capability layers:
 
 | Layer | Domain | Kind & Count | Primary Role |
 | :--- | :--- | :--- | :--- |
 | **1** | Native Non-JVM TLA+ Tooling | 4 formulae | Fast C11/Rust TLA+ parsers, checkers, linters, ASCII/Unicode converters, and stdio MCP servers |
-| **2** | JVM & Proof TLA+ Tooling | 3 formulae | Telemetry-hardened CalVer TLA+ tools (TLC/SANY/PlusCal), Apalache symbolic checker, and TLAPS proof tooling |
+| **2** | JVM & Proof TLA+ Tooling | 4 formulae | Telemetry-hardened CalVer TLA+ tools (TLC/SANY/PlusCal), Apalache symbolic checker, and TLAPS proof tooling |
 | **3** | Dafny & Pinned SMT Solvers | 1 formula | Keg-only frozen Z3 solver pins and `.NET 10` Dafny verification toolchains |
 
 ---
@@ -79,6 +79,7 @@ Formulae are published one-by-one through `.github/workflows/publish.yml` starti
 | :--- | :--- | :--- | :--- |
 | [`apalache`](Formula/apalache.rb) | [apalache-mc/apalache](https://github.com/apalache-mc/apalache) (`Apache-2.0`) | `apalache-mc`, `libexec/lib/apalache.jar`, `pkgshare/SOLVER_NOTICES.txt` | Patches embedded `ExecutionStatisticsCollector.class` off by default (`TLAPLUS_ENABLE_STATS=1` opt-in); fails closed (`exit 2`) on `apalache-mc server` wildcard bind unless `APALACHE_ALLOW_WILDCARD_BIND=1`; audits bundled per-arch Z3/cvc5 native libs into `SOLVER_NOTICES.txt`; JEP 418 DNS-spy verified (0 lookups); see [agent guide](docs/packages/apalache/AGENTS.md) |
 | [`tlaplus`](Formula/tlaplus.rb) | [tlaplus/tlaplus](https://github.com/tlaplus/tlaplus) (`MIT`) | `tlc`, `tlasany`, `pcal`, `tlatex`, `tlarepl`, `tlafmt-java`, `libexec/tla2tools.jar`, `libexec/CommunityModules-deps.jar` | Built from immutable CalVer tag with canonical 3-method `ExecutionStatisticsCollector` telemetry patch (`TLAPLUS_ENABLE_STATS=1` explicit opt-in); bundles `CommunityModules-deps.jar`; verified offline with JEP 418 DNS spy (0 lookups, zero `$HOME/.tlaplus` writes); see [agent guide](docs/packages/tlaplus/AGENTS.md) |
+| [`tlapm-mcp`](Formula/tlapm-mcp.rb) | [marco6/tlapm-mcp](https://github.com/marco6/tlapm-mcp) (`MIT`) | `tlapm-mcp` (`libexec/tlapm-mcp` + Bash 3.2 wrapper) | Offline Go build (`def fetch` + `deny_network_access!`); local stdio JSON-RPC MCP server wrapping `artagon/formal/tlaps` (`tlapm`) with `PATH` pinned to `tlaps` `opt_bin`; zero outbound network, zero dotfile writes; see [agent guide](docs/packages/tlapm-mcp/AGENTS.md) |
 | [`tlaps`](Formula/tlaps.rb) | [tlaplus/tlapm](https://github.com/tlaplus/tlapm) (`BSD-2-Clause AND MIT AND BSD-3-Clause AND LGPL-2.1-or-later`) | `tlapm`, `tlapm_lsp`, `translate`, `pkgshare/LICENSES_SUMMARY.txt` | Pinned to immutable `mirror-tlapm-2026.12.16` release; patches bundled SANY `tla2tools.jar` `ExecutionStatisticsCollector` off by default; `tlapm --parser SANY` fails closed (`exit 2`) on unsafe path/shell characters; replaces flat-namespace macOS `libgmp` with Homebrew `gmp` and sets Linux ELF RUNPATH; zero dotfile writes; see [agent guide](docs/packages/tlaps/AGENTS.md) |
 
 ### 3. Dafny & Pinned SMT Solvers
