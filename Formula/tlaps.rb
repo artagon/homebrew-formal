@@ -10,6 +10,7 @@ class Tlaps < Formula
     skip "Pinned to dated artagon/homebrew-formal mirror-tlapm-2026.12.16 pending immutable v1.6.0 release"
   end
 
+  depends_on "gmp"
   depends_on "openjdk"
 
   on_macos do
@@ -18,7 +19,6 @@ class Tlaps < Formula
 
   on_linux do
     depends_on "patchelf" => :build
-    depends_on "gmp"
     depends_on "zlib-ng-compat"
 
     on_arm do
@@ -55,18 +55,24 @@ class Tlaps < Formula
     # - Linux: ELF binaries linking libgmp/libz need HOMEBREW_PREFIX/lib in RUNPATH.
     if OS.mac?
       poly_dir = libexec/"lib/tlapm/backends/Isabelle-install/poly"
-      if (poly_dir/"libgmp.10.dylib").exist?
-        (poly_dir/"libgmp.10.dylib").ensure_writable do
-          MachO::Tools.change_dylib_id(poly_dir/"libgmp.10.dylib", "@rpath/libgmp.10.dylib")
+      gmp_dylib = (Formula["gmp"].opt_lib/"libgmp.10.dylib").to_s
+      rm(poly_dir/"libgmp.10.dylib") if (poly_dir/"libgmp.10.dylib").exist?
+      if (poly_dir/"poly").exist?
+        (poly_dir/"poly").ensure_writable do
+          MachO::Tools.change_install_name(
+            poly_dir/"poly",
+            "@executable_path/libgmp.10.dylib",
+            gmp_dylib,
+          )
         end
-        if (poly_dir/"polyimport").exist?
-          (poly_dir/"polyimport").ensure_writable do
-            MachO::Tools.change_install_name(
-              poly_dir/"polyimport",
-              "/usr/local/lib/libgmp.10.dylib",
-              "@executable_path/libgmp.10.dylib",
-            )
-          end
+      end
+      if (poly_dir/"polyimport").exist?
+        (poly_dir/"polyimport").ensure_writable do
+          MachO::Tools.change_install_name(
+            poly_dir/"polyimport",
+            "/usr/local/lib/libgmp.10.dylib",
+            gmp_dylib,
+          )
         end
       end
       if (poly_dir/"libsha1.so").exist?
