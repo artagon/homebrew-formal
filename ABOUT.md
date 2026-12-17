@@ -24,11 +24,12 @@ Live formula definitions, upstream versions, SHA-256 checksums, and bottle prove
 <!-- BEGIN ABOUT_INVENTORY -->
 <!-- Auto-generated from Formula/*.rb and Casks/*.rb by scripts/update-tap-docs.sh (and refreshed automatically by publish.yml). Do not edit manually. -->
 
-This tap currently packages **9** tools: **9** formulae (**9** bottled, **0** source-only) and **0** macOS casks.
+This tap currently packages **10** tools: **10** formulae (**10** bottled, **0** source-only) and **0** macOS casks.
 
 | Tool | Kind | Version | License | Bottles | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [`apalache`](Formula/apalache.rb) | Formula | `0.63.0` | `Apache-2.0` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [apalache-mc.org](https://apalache-mc.org/) — Symbolic model checker for TLA+ using Z3 and cvc5 SMT solvers |
+| [`dafny`](Formula/dafny.rb) | Formula | `4.11.1-20261216` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [dafny.org](https://dafny.org/) — Verification-aware programming language (.NET 10, pinned Z3 4.16.0) |
 | [`manyan`](Formula/manyan.rb) | Formula | `0.29.2` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [soasme/manyan](https://github.com/soasme/manyan) — Fast C11 TLC-compatible TLA+ model checker, symbolic checker, and linter |
 | [`tla-rs`](Formula/tla-rs.rb) | Formula | `0.24.12` | `MIT OR Apache-2.0` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [fabracht/tla-rs](https://github.com/fabracht/tla-rs) — Native Rust TLA+ model checker, interactive TUI, and stdio MCP server |
 | [`tlaplus-tlx`](Formula/tlaplus-tlx.rb) | Formula | `0.3.1` | `MIT` | `arm64_tahoe` · `arm64_linux` · `x86_64_linux` | [tlaplus-x/tlx](https://github.com/tlaplus-x/tlx) — Compiled Rust TLA+ model checker with Cranelift JIT and certified reductions |
