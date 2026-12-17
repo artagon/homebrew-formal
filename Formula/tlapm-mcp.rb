@@ -11,6 +11,13 @@ class TlapmMcp < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/tlapm-mcp-0.0.2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "4dffcc80397024ccd425a1aea615c991b1c1def260601547855848213507d854"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "5f2ea2d9c4204cf6c47d12c5e5235469fc0eb69e79d3e754d6d3e8975264ce81"
+    sha256 cellar: :any,                 x86_64_linux: "bf61547fba8ca7ecd0826d1b5fd78477561cdc77209a7802bea0c173f92b1b64"
+  end
+
   depends_on "go" => :build
   depends_on "artagon/formal/tlaps"
 
