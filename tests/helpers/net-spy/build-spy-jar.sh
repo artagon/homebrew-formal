@@ -11,7 +11,8 @@ fi
 OUT_JAR="$1"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd -P)"
 WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/net-spy-build.XXXXXX")"
-cleanup() {
+cleanup()
+{
   rm -rf -- "${WORK_DIR}" || true
 }
 trap cleanup EXIT
