@@ -11,6 +11,13 @@ class TreeSitterQuint < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/tree-sitter-quint-0.34.0"
+    sha256 cellar: :any, arm64_tahoe:  "59a1eb4498c921b1935d9cc5d108c5f8db5e4ca91b6d665138e17db89b96e56e"
+    sha256 cellar: :any, arm64_linux:  "b1345e398c84ff0ba4df0bace84c3b69789475631fcc5075a4622cdb667a8682"
+    sha256 cellar: :any, x86_64_linux: "9926640ecd51057dd9c64fd3e2e874db02bf4705f18f66cee478559150e7e8ca"
+  end
+
   depends_on "tree-sitter-cli" => :test
 
   def install
