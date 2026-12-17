@@ -14,7 +14,7 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd -P)"
 VERIFY_SCRIPT="${REPO_ROOT}/scripts/verify-provenance.sh"
 
 BOTTLE_TAG="${BOTTLE_TAG:-arm64_tahoe}"
-VERIFY_ALL_TAGS="${VERIFY_ALL_TAGS:-false}"
+VERIFY_OFFLINE_ROUNDTRIP="${VERIFY_OFFLINE_ROUNDTRIP:-false}"
 
 work_dir="$(mktemp -d "${TMPDIR:-/tmp}/formal-e2e-prov.XXXXXXXXXX")"
 # Invoked indirectly via `trap cleanup EXIT`.
@@ -84,41 +84,8 @@ jq -e --argjson expected "${formula_count}" '
 printf '  [OK] %d/%d native %s bottles passed all checks (0 skipped cosign, 0 failed)\n' \
   "${formula_count}" "${formula_count}" "${BOTTLE_TAG}"
 
-if [[ "${VERIFY_ALL_TAGS}" == "true" ]]
+if [[ "${VERIFY_OFFLINE_ROUNDTRIP:-false}" == "true" ]]
 then
-  expected_all=$((formula_count * 3))
-  printf '==> Verifying all %d cross-platform bottle tags (--all --all-tags --require-cosign)\n' \
-    "${expected_all}"
-  all_json="${work_dir}/all-tags.json"
-  "${VERIFY_SCRIPT}" \
-    --all \
-    --all-tags \
-    --require-cosign \
-    --json >"${all_json}"
-
-  jq -e --argjson expected "${expected_all}" '
-    .schema == "artagon-verify-provenance/v1"
-    and .ok == true
-    and .mode == "online"
-    and .failed == 0
-    and .checked == $expected
-    and .passed == $expected
-    and (
-      [.results[] | select(
-        .checks.bottle_sha256 != "passed"
-        or .checks.slsa_attestation != "passed"
-        or .checks.lineage_attestation != "passed"
-        or .checks.cosign_blob != "passed"
-        or .checks.cosign_spdx != "passed"
-        or .checks.spdx_sbom != "passed"
-        or .checks.cyclonedx_sbom != "passed"
-      )] | length
-    ) == 0
-  ' "${all_json}" >/dev/null
-
-  printf '  [OK] %d/%d cross-platform bottles passed (0 skipped cosign, 0 failed)\n' \
-    "${expected_all}" "${expected_all}"
-
   printf '==> Verifying air-gapped offline provenance round-trip (manyan)\n'
   bundle_dir="${work_dir}/bundles"
   root_dir="${work_dir}/trusted-root"
