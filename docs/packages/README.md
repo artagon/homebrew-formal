@@ -18,6 +18,7 @@ Verify bottles with `HOMEBREW_VERIFY_ATTESTATIONS=1` or
 | `tlaplus` | Formula | 2 (JVM & Proof TLA+) | [`docs/packages/tlaplus/AGENTS.md`](tlaplus/AGENTS.md) |
 | `tlapm-mcp` | Formula | 2 (JVM & Proof TLA+) | [`docs/packages/tlapm-mcp/AGENTS.md`](tlapm-mcp/AGENTS.md) |
 | `tlaps` | Formula | 2 (JVM & Proof TLA+) | [`docs/packages/tlaps/AGENTS.md`](tlaps/AGENTS.md) |
+| `dafny` | Formula | 3 (Dafny & Pinned SMT Solvers) | [`docs/packages/dafny/AGENTS.md`](dafny/AGENTS.md) |
 | `z3@4.16` | Formula | 3 (Dafny & Pinned SMT Solvers) | [`docs/packages/z3@4.16/AGENTS.md`](z3@4.16/AGENTS.md) |
 
 For tap-wide hardening, bottle provenance, and maintenance invariants, see [`docs/agent-context.md`](../agent-context.md).
