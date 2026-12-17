@@ -20,6 +20,7 @@ Verify bottles with `HOMEBREW_VERIFY_ATTESTATIONS=1` or
 | `tlaps` | Formula | 2 (JVM & Proof TLA+) | [`docs/packages/tlaps/AGENTS.md`](tlaps/AGENTS.md) |
 | `dafny` | Formula | 3 (Dafny & Pinned SMT Solvers) | [`docs/packages/dafny/AGENTS.md`](dafny/AGENTS.md) |
 | `z3@4.16` | Formula | 3 (Dafny & Pinned SMT Solvers) | [`docs/packages/z3@4.16/AGENTS.md`](z3@4.16/AGENTS.md) |
+| `tree-sitter-dafny` | Formula | 4 (Tree-sitter Grammars) | [`docs/packages/tree-sitter-dafny/AGENTS.md`](tree-sitter-dafny/AGENTS.md) |
 | `tree-sitter-lean` | Formula | 4 (Tree-sitter Grammars) | [`docs/packages/tree-sitter-lean/AGENTS.md`](tree-sitter-lean/AGENTS.md) |
 | `tree-sitter-quint` | Formula | 4 (Tree-sitter Grammars) | [`docs/packages/tree-sitter-quint/AGENTS.md`](tree-sitter-quint/AGENTS.md) |
 | `tree-sitter-tlaplus` | Formula | 4 (Tree-sitter Grammars) | [`docs/packages/tree-sitter-tlaplus/AGENTS.md`](tree-sitter-tlaplus/AGENTS.md) |
