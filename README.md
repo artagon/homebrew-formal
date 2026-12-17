@@ -50,12 +50,12 @@ current and future formulae in this tap.
 
 ## Domain Taxonomy
 
-The tap organizes all **5** tools (**5** formulae + **0** macOS casks) into three capability layers:
+The tap organizes all **6** tools (**6** formulae + **0** macOS casks) into three capability layers:
 
 | Layer | Domain | Kind & Count | Primary Role |
 | :--- | :--- | :--- | :--- |
 | **1** | Native Non-JVM TLA+ Tooling | 4 formulae | Fast C11/Rust TLA+ parsers, checkers, linters, ASCII/Unicode converters, and stdio MCP servers |
-| **2** | JVM & Proof TLA+ Tooling | 0 formulae | Telemetry-hardened CalVer TLA+ tools (TLC/SANY/PlusCal), Apalache symbolic checker, and TLAPS proof tooling |
+| **2** | JVM & Proof TLA+ Tooling | 1 formula | Telemetry-hardened CalVer TLA+ tools (TLC/SANY/PlusCal), Apalache symbolic checker, and TLAPS proof tooling |
 | **3** | Dafny & Pinned SMT Solvers | 1 formula | Keg-only frozen Z3 solver pins and `.NET 10` Dafny verification toolchains |
 
 ---
@@ -75,7 +75,9 @@ Formulae are published one-by-one through `.github/workflows/publish.yml` starti
 
 ### 2. JVM & Proof TLA+ Tooling
 
-*(Planned.)*
+| Formula | Upstream & License | Binaries & Assets | Tap Build & Runtime Hardening |
+| :--- | :--- | :--- | :--- |
+| [`tlaplus`](Formula/tlaplus.rb) | [tlaplus/tlaplus](https://github.com/tlaplus/tlaplus) (`MIT`) | `tlc`, `tlasany`, `pcal`, `tlatex`, `tlarepl`, `tlafmt-java`, `libexec/tla2tools.jar`, `libexec/CommunityModules-deps.jar` | Built from immutable CalVer tag with canonical 3-method `ExecutionStatisticsCollector` telemetry patch (`TLAPLUS_ENABLE_STATS=1` explicit opt-in); bundles `CommunityModules-deps.jar`; verified offline with JEP 418 DNS spy (0 lookups, zero `$HOME/.tlaplus` writes); see [agent guide](docs/packages/tlaplus/AGENTS.md) |
 
 ### 3. Dafny & Pinned SMT Solvers
 
