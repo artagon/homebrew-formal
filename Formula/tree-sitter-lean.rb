@@ -11,6 +11,13 @@ class TreeSitterLean < Formula
     skip "Upstream has no tagged releases yet; pinned to commit eb87b4b1387e"
   end
 
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/tree-sitter-lean-0.2.0-20261201"
+    sha256 cellar: :any, arm64_tahoe:  "b74080900a544c8b89327dab5cb4816613c5e5914e37a0ef700eeb92abb84aa4"
+    sha256 cellar: :any, arm64_linux:  "a94294ea720ee5af4b37f62eb0916a2755b71e6b806365a7ae0bad708b75a36c"
+    sha256 cellar: :any, x86_64_linux: "d656f4e61d8e902df5af4eb37da10f2c18b7b47c3f2394f2b51ec8df5a5e63b0"
+  end
+
   depends_on "tree-sitter-cli" => :test
 
   def install
