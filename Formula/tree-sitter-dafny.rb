@@ -11,6 +11,13 @@ class TreeSitterDafny < Formula
     skip "Upstream has no tagged releases yet; pinned to commit 8085572ab23b"
   end
 
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/tree-sitter-dafny-0.1.0-20260630"
+    sha256 cellar: :any, arm64_tahoe:  "233c9b5c62d5585a1b16e3c93e598253a1387e2b846dda1ad36ddb60740e5db7"
+    sha256 cellar: :any, arm64_linux:  "26e5ed3ec3323c2c778ef8a045312cb466c81f56d26cb4b161019f11c6614003"
+    sha256 cellar: :any, x86_64_linux: "d113e58442524df1a2c51d07acba726020db2929e93143baebc2226e4a535873"
+  end
+
   depends_on "tree-sitter-cli" => :test
 
   def install
