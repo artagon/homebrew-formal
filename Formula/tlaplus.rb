@@ -11,6 +11,13 @@ class Tlaplus < Formula
     regex(/^(\d{4}\.\d{2}\.\d{2}\.\d{6})$/i)
   end
 
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/tlaplus-2026.12.16.022133"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "4bfcd9020e92b8ea525d8693feeadc05c254ec0da05385e2c8a8bb5e86390508"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "b99d746088b08659cdbc745fb1b17f1443520e392ef24eb969ee035c363acaf0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "583f0c1610595a0227abcba94ed43b9b4e773772730336d0a1faa20d9f49b463"
+  end
+
   depends_on "ant" => :build
   depends_on "openjdk"
 
