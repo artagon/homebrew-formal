@@ -11,6 +11,13 @@ class Dafny < Formula
     skip "Interim .NET 10 commit pin pending first tagged .NET 10 upstream release"
   end
 
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/dafny-4.11.1-20261216"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "d314c348fbf84976c5d8ad1c81f32c6a59e35d1496803a0c91f4dbf6a78b429e"
+    sha256 cellar: :any,                 arm64_linux:  "13194613c2eda22e302df6fe3b28a3fdd224fe05a626b621dd95486bb5645e59"
+    sha256 cellar: :any,                 x86_64_linux: "ca82982bcca39eb382134376bffb629084548e96aeb4d11f344200ee966d7c5b"
+  end
+
   depends_on "openjdk" => [:build, :test]
   depends_on "artagon/formal/z3@4.16"
   depends_on "dotnet@10"
