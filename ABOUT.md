@@ -18,6 +18,7 @@ Live formula definitions, upstream versions, SHA-256 checksums, and bottle prove
 1. **Native Non-JVM TLA+ Tooling** (`4` formulae) — fast C11 and Rust TLA+ parsers, model checkers, linters, converters, and stdio MCP servers
 2. **JVM & Proof TLA+ Tooling** (`4` formulae) — telemetry-hardened CalVer TLA+ tools, Apalache symbolic checker, and TLAPS proof tooling
 3. **Dafny & Pinned SMT Solvers** (`2` formulae) — keg-only frozen Z3 solver pins and `.NET 10` Dafny verification toolchains
+4. **Tree-sitter Grammars for Formal Languages** (`1` formula) — C11 shared Tree-sitter parser libraries and queries for `ast-grep` `customLanguages` integration across TLA+, TLC `.cfg`, Quint, Lean 4, and Dafny
 
 ## Packaged Tools
 
@@ -48,7 +49,7 @@ This tap currently packages **11** tools: **11** formulae (**11** bottled, **0**
 
 ## Quick Links
 
-- [`README.md`](README.md) — quickstart, 3-domain taxonomy, formula catalog, complete inventory, and bottle provenance table
+- [`README.md`](README.md) — quickstart, 4-domain taxonomy, formula catalog, complete inventory, and bottle provenance table
 - [`docs/packages/README.md`](docs/packages/README.md) — per-package `AGENTS.md` guides with configuration paths, upstream vs. tap-hardened defaults, and verification notes
 - [`AGENTS.md`](AGENTS.md) & [`CLAUDE.md`](CLAUDE.md) — tap maintenance contract for contributors and coding agents
 - [`TOOLS.md`](TOOLS.md) & [`docs/ast-grep.md`](docs/ast-grep.md) — static-analysis boundaries and structural `ast-grep` rules
@@ -58,7 +59,7 @@ This tap currently packages **11** tools: **11** formulae (**11** bottled, **0**
 
 ## Topics
 
-`homebrew` `homebrew-tap` `formal-verification` `tlaplus` `apalache` `dafny` `z3` `smt` `model-checking` `theorem-proving` `mcp` `slsa` `sigstore` `cosign` `sbom` `build-provenance`
+`homebrew` `homebrew-tap` `formal-verification` `tlaplus` `apalache` `dafny` `z3` `smt` `model-checking` `theorem-proving` `tree-sitter` `ast-grep` `mcp` `slsa` `sigstore` `cosign` `sbom` `build-provenance`
 
 ## Authors & License
 
