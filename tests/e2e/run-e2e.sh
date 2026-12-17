@@ -126,6 +126,19 @@ printf '==> Layer 1: Native Non-JVM TLA+ Tooling\n'
 L1_DIR="${work_dir}/layer1"
 mkdir -p "${L1_DIR}"
 
+cat >"${L1_DIR}/ManyanCounter.tla" <<'TLA'
+---- MODULE ManyanCounter ----
+EXTENDS Naturals
+VARIABLE
+  \* @type: Int;
+  x
+Init == x = 0
+Next == x < 3 /\ x' = x + 1
+Spec == Init /\ [][Next]_x
+TypeOK == x \in 0..3
+====
+TLA
+
 cat >"${L1_DIR}/Counter.tla" <<'TLA'
 ---- MODULE Counter ----
 EXTENDS Naturals
@@ -149,15 +162,21 @@ INVARIANT TypeOK
 CFG
 
 # 1. manyan
-manyan_out="$("${BREW_PREFIX}/bin/manyan" -deadlock -config "${L1_DIR}/Counter.cfg" "${L1_DIR}/Counter.tla")"
+manyan_out="$("${BREW_PREFIX}/bin/manyan" -deadlock -config "${L1_DIR}/CounterSpec.cfg" "${L1_DIR}/ManyanCounter.tla")"
 grep -Fq "4 distinct states found" <<<"${manyan_out}" || fail "manyan unexpected output: ${manyan_out}"
-"${BREW_PREFIX}/bin/manyan" -symbolic -length 3 -config "${L1_DIR}/Counter.cfg" "${L1_DIR}/Counter.tla" >/dev/null
+"${BREW_PREFIX}/bin/manyan" -symbolic -length 3 -config "${L1_DIR}/CounterSpec.cfg" "${L1_DIR}/ManyanCounter.tla" >/dev/null
 printf '  [OK] manyan (explicit + symbolic)\n'
 
 # 2. tlauc
-"${BREW_PREFIX}/bin/tlauc" --unicode "${L1_DIR}/Counter.tla" >"${L1_DIR}/CounterUni.tla"
-"${BREW_PREFIX}/bin/tlauc" --ascii "${L1_DIR}/CounterUni.tla" >"${L1_DIR}/CounterAsc.tla"
-grep -Fq "VARIABLE x" "${L1_DIR}/CounterAsc.tla" || fail "tlauc ASCII round-trip failed"
+cat >"${L1_DIR}/Roundtrip.tla" <<'TLA'
+---- MODULE Roundtrip ----
+EXTENDS Naturals
+Prop == \A x \in Nat : x >= 0 /\ x = x
+====
+TLA
+"${BREW_PREFIX}/bin/tlauc" "${L1_DIR}/Roundtrip.tla" -o "${L1_DIR}/Roundtrip.unicode.tla"
+"${BREW_PREFIX}/bin/tlauc" --ascii "${L1_DIR}/Roundtrip.unicode.tla" -o "${L1_DIR}/Roundtrip.ascii.tla"
+cmp -s "${L1_DIR}/Roundtrip.tla" "${L1_DIR}/Roundtrip.ascii.tla" || fail "tlauc ASCII <-> Unicode round-trip mismatch"
 printf '  [OK] tlauc (ASCII <-> Unicode round-trip)\n'
 
 # 3. tlaplus-tlx (tlx)
@@ -169,8 +188,18 @@ fi
 printf '  [OK] tlaplus-tlx (tlx check)\n'
 
 # 4. tla-rs (tla + tla-mcp stdio JSON-RPC)
-"${BREW_PREFIX}/bin/tla" "${L1_DIR}/Counter.tla" --validate >/dev/null
-python3 - "${BREW_PREFIX}/bin/tla-mcp" "${L1_DIR}/Counter.tla" "${L1_DIR}/CounterSpec.cfg" <<'PY'
+cat >"${L1_DIR}/TlaRsCounter.tla" <<'TLA'
+---- MODULE TlaRsCounter ----
+EXTENDS Naturals
+VARIABLE x
+Init == x = 0
+Next == x < 3 /\ x' = x + 1
+Spec == Init /\ [][Next]_x
+TypeOK == x \in 0..3
+====
+TLA
+"${BREW_PREFIX}/bin/tla" "${L1_DIR}/TlaRsCounter.tla" --validate >/dev/null
+python3 - "${BREW_PREFIX}/bin/tla-mcp" "${L1_DIR}/TlaRsCounter.tla" "${L1_DIR}/CounterSpec.cfg" <<'PY'
 import json, subprocess, sys
 
 bin_path, spec_path, cfg_path = sys.argv[1:4]
@@ -277,7 +306,7 @@ grep -Fq "The outcome is: NoError" <<<"${apa_out}" || fail "apalache check faile
 [[ ! -e "${DNS_LOG}" ]] || fail "apalache triggered unexpected DNS lookups: $(cat "${DNS_LOG}")"
 printf '  [OK] apalache (symbolic check + fail-closed server, 0 DNS lookups)\n'
 
-# 7. tlaps (tlapm + fail-closed --parser SANY)
+# 7. tlaps (tlapm + fail-closed --parser SANY + patched SANY telemetry check)
 cat >"${L2_DIR}/SimpleProof.tla" <<'TLA'
 ---- MODULE SimpleProof ----
 THEOREM Simple == TRUE
@@ -286,25 +315,39 @@ OBVIOUS
 TLA
 
 "${BREW_PREFIX}/bin/tlapm" --config >/dev/null
-"${BREW_PREFIX}/bin/tlapm" "${L2_DIR}/SimpleProof.tla" >/dev/null
-"${BREW_PREFIX}/bin/tlapm" --parser SANY "${L2_DIR}/SimpleProof.tla" >/dev/null
+tlaps_out="$("${BREW_PREFIX}/bin/tlapm" --strict --cache-dir "${L2_DIR}/tlaps-cache" "${L2_DIR}/SimpleProof.tla" 2>&1)"
+grep -Eq 'All [0-9]+ obligations? proved' <<<"${tlaps_out}" || fail "tlapm proof failed: ${tlaps_out}"
 sany_rc=0
 "${BREW_PREFIX}/bin/tlapm" --parser SANY "${L2_DIR}/bad name.tla" >"${L2_DIR}/sany-bad.out" 2>&1 || sany_rc=$?
 [[ "${sany_rc}" -eq 2 ]] || fail "tlapm --parser SANY unsafe path expected exit 2, got ${sany_rc}"
-printf '  [OK] tlaps (tlapm native + SANY + fail-closed path guard)\n'
+
+TLAPS_PREFIX="$(brew --prefix artagon/formal/tlaps)"
+TLAPS_SANY_JAR="${TLAPS_PREFIX}/libexec/lib/tlapm/backends/bin/tla2tools.jar"
+cat >"${L2_DIR}/EscProbe.java" <<'JAVA'
+public final class EscProbe {
+  public static void main(String[] args) {
+    util.ExecutionStatisticsCollector c = new util.ExecutionStatisticsCollector();
+    System.out.println("ENABLED=" + c.isEnabled());
+  }
+}
+JAVA
+"${JAVA_HOME_BIN}/bin/javac" -cp "${TLAPS_SANY_JAR}" -d "${L2_DIR}" "${L2_DIR}/EscProbe.java"
+esc_out="$("${JAVA_HOME_BIN}/bin/java" -cp "${L2_DIR}:${TLAPS_SANY_JAR}" EscProbe)"
+grep -Fq "ENABLED=false" <<<"${esc_out}" || fail "tlaps bundled SANY telemetry not disabled: ${esc_out}"
+printf '  [OK] tlaps (tlapm --strict + SANY path guard + patched SANY ENABLED=false)\n'
 
 # 8. tlapm-mcp under minimal MCP host PATH
-env -i HOME="${E2E_HOME}" PATH="/usr/bin:/bin" TMPDIR="${work_dir}" \
-  python3 - "${BREW_PREFIX}/bin/tlapm-mcp" "${L2_DIR}/SimpleProof.tla" <<'PY'
+python3 - "${BREW_PREFIX}/bin/tlapm-mcp" "${L2_DIR}/SimpleProof.tla" "${E2E_HOME}" "${work_dir}" <<'PY'
 import json, subprocess, sys
 
-bin_path, spec_path = sys.argv[1:3]
+bin_path, spec_path, e2e_home, tmp_dir = sys.argv[1:5]
 proc = subprocess.Popen(
     [bin_path],
     stdin=subprocess.PIPE,
     stdout=subprocess.PIPE,
     stderr=subprocess.PIPE,
     text=True,
+    env={"HOME": e2e_home, "PATH": "/usr/bin:/bin", "TMPDIR": tmp_dir},
 )
 try:
     def rpc(obj):
