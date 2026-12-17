@@ -11,6 +11,13 @@ class TreeSitterTlaplus < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/tree-sitter-tlaplus-1.5.0"
+    sha256 cellar: :any, arm64_tahoe:  "968fd40f50cb9a2345a96ae8cb3a4cbdc3335523fb0daaaaf63bea785d743dcc"
+    sha256 cellar: :any, arm64_linux:  "c18b740ec26b04733bbfaa015371f0da6707ffec660eecb201857979b450a98f"
+    sha256 cellar: :any, x86_64_linux: "9988cbcd078e4eebb9c8ddde147357ab0fee67468c350949b001cd92336c5742"
+  end
+
   depends_on "tree-sitter-cli" => :test
 
   # Upstream post-1.5.0 fixes: tree-sitter.json metadata and two scanner.c UB fixes.
