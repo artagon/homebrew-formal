@@ -50,13 +50,13 @@ current and future formulae in this tap.
 
 ## Domain Taxonomy
 
-The tap organizes all **9** tools (**9** formulae + **0** macOS casks) into three capability layers:
+The tap organizes all **10** tools (**10** formulae + **0** macOS casks) into three capability layers:
 
 | Layer | Domain | Kind & Count | Primary Role |
 | :--- | :--- | :--- | :--- |
 | **1** | Native Non-JVM TLA+ Tooling | 4 formulae | Fast C11/Rust TLA+ parsers, checkers, linters, ASCII/Unicode converters, and stdio MCP servers |
 | **2** | JVM & Proof TLA+ Tooling | 4 formulae | Telemetry-hardened CalVer TLA+ tools (TLC/SANY/PlusCal), Apalache symbolic checker, and TLAPS proof tooling |
-| **3** | Dafny & Pinned SMT Solvers | 1 formula | Keg-only frozen Z3 solver pins and `.NET 10` Dafny verification toolchains |
+| **3** | Dafny & Pinned SMT Solvers | 2 formulae | Keg-only frozen Z3 solver pins and `.NET 10` Dafny verification toolchains |
 
 ---
 
@@ -86,6 +86,7 @@ Formulae are published one-by-one through `.github/workflows/publish.yml` starti
 
 | Formula | Upstream & License | Binaries & Assets | Tap Build & Runtime Hardening |
 | :--- | :--- | :--- | :--- |
+| [`dafny`](Formula/dafny.rb) | [dafny-lang/dafny](https://github.com/dafny-lang/dafny) (`MIT`) | `dafny` (Bash 3.2 wrapper invoking `libexec/dafny/Dafny`) | Built on `dotnet@10` with compile-time `DefaultZ3Version = "4.16.0"` drift check; disables `.NET` telemetry (`DOTNET_CLI_TELEMETRY_OPTOUT=1`, `DOTNET_NOLOGO=1`); symlinks and fail-closed pins `artagon/formal/z3@4.16` (`exit 2` if missing, ignores hostile `PATH` `z3`); zero dotfile writes; see [agent guide](docs/packages/dafny/AGENTS.md) |
 | [`z3@4.16`](Formula/z3@4.16.rb) | [Z3Prover/z3](https://github.com/Z3Prover/z3) (`MIT`) | `z3` (keg-only under `opt_bin`), `libz3`, C/C++ headers | Keg-only versioned pin frozen to `4.16.x` for Dafny `DefaultZ3Version`; avoids shadowing `homebrew/core` `z3`; offline CMake build; zero network, zero telemetry, zero dotfile writes; see [agent guide](docs/packages/z3@4.16/AGENTS.md) |
 
 ---
