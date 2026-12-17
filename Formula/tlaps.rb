@@ -10,6 +10,13 @@ class Tlaps < Formula
     skip "Pinned to dated artagon/homebrew-formal mirror-tlapm-2026.12.16 pending immutable v1.6.0 release"
   end
 
+  bottle do
+    root_url "https://github.com/artagon/homebrew-formal/releases/download/tlaps-1.6.0-pre.20261216"
+    sha256 cellar: :any, arm64_tahoe:  "bba62404602d995c5590c2ff452d9f5d3fe1be7b257ddd09afb62904566a4970"
+    sha256 cellar: :any, arm64_linux:  "45fec6ee008e326ff8b59ac9019e50f0c6e084d271820d514cde4e5f2de0647a"
+    sha256 cellar: :any, x86_64_linux: "714eade58eca5b31931855f44003b53af6a0cb84855cb3a49e23264454676d10"
+  end
+
   depends_on "gmp"
   depends_on "openjdk"
 
