@@ -1,8 +1,8 @@
 class Manyan < Formula
   desc "Fast C11 TLC-compatible TLA+ model checker, symbolic checker, and linter"
   homepage "https://github.com/soasme/manyan"
-  url "https://github.com/soasme/manyan/archive/refs/tags/v0.29.2.tar.gz"
-  sha256 "9a940c77bd8ebcdcdf65258eb492f1921ff71761e3365cf2132cf3d6c734f915"
+  url "https://github.com/soasme/manyan/archive/refs/tags/v0.35.0.tar.gz"
+  sha256 "8ca73eac0ed6d1e62748d0a12308311f7ed6b9297285ca13f9590ca7445dd8c5"
   license "MIT"
   head "https://github.com/soasme/manyan.git", branch: "main"
 
