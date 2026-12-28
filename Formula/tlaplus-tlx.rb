@@ -1,8 +1,8 @@
 class TlaplusTlx < Formula
   desc "Compiled Rust TLA+ model checker with Cranelift JIT and certified reductions"
   homepage "https://github.com/tlaplus-x/tlx"
-  url "https://github.com/tlaplus-x/tlx/archive/refs/tags/v0.3.1.tar.gz"
-  sha256 "ae6f0dffa3708a330841ba1b05626a1ab91e299b8dc72e47cf4dd043aaa67b67"
+  url "https://github.com/tlaplus-x/tlx/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "b66a1b1eadffa51d8dc8ad8c1326296e37ba84f3ab473a99af736d62c0735e71"
   license "MIT"
   head "https://github.com/tlaplus-x/tlx.git", branch: "main"
 
