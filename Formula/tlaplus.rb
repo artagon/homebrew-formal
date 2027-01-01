@@ -1,8 +1,8 @@
 class Tlaplus < Formula
   desc "TLA+ tools (TLC, SANY, PlusCal, TLATeX, REPL, formatter) with CommunityModules"
   homepage "https://lamport.azurewebsites.net/tla/tla.html"
-  url "https://github.com/tlaplus/tlaplus/archive/refs/tags/2026.12.16.022133.tar.gz"
-  sha256 "8affe140a2b5a78c7194154a6f42660925b32079459fed5983daeca22a185ef4"
+  url "https://github.com/tlaplus/tlaplus/archive/refs/tags/2026.12.31.144741.tar.gz"
+  sha256 "b2d376da02994e978c7dd9c71f883947d92594cea4081db5a5a434f0ef9a74a4"
   license "MIT"
   head "https://github.com/tlaplus/tlaplus.git", branch: "master"
 
